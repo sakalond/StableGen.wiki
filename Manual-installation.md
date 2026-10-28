@@ -108,94 +108,9 @@ You need at least one main SDXL checkpoint. These are large and are user's choic
         * Size: ~7 GB
 * *Note: StableGen supports any SDXL-based model.*
 
-**5. (Optional) FLUX.1 Setup**
+**5. (Optional) Qwen Image Edit Setup**
 
-FLUX.1 is a newer diffusion architecture and its usage in StableGen is optional.
-**Important Considerations for FLUX.1:**
-* **License:** The FLUX.1-dev model and its specific ControlNet have a **strict non-commercial license**. You must agree to its terms on Hugging Face before downloading.
-* **Hugging Face Account:** Downloading the FLUX.1-dev model typically requires a Hugging Face account and being logged in.
-* **IPAdapter:** Not currently supported for the FLUX.1 architecture within StableGen.
-* **Size:** FLUX.1 models and their dependencies are very large.
-
-* **a) FLUX.1-dev Model:**
-    * **Directory:** `<YourComfyUIDirectory>/models/unet/`
-    * **Filename:** `flux1-dev.safetensors`
-    * **Download Page:** [https://huggingface.co/black-forest-labs/FLUX.1-dev/](https://huggingface.co/black-forest-labs/FLUX.1-dev/)
-    * **License:** FLUX-1-dev Non-Commercial License
-    * **Size:** ~24 GB
-
-    **(Optional) You can also download a quantized version (GGUF format) instead for potentially improved performance:**
-    * **Directory:** `<YourComfyUIDirectory>/models/unet/`
-    * **Filename:** `flux1-dev.gguf`
-    * **Download URL:** [https://huggingface.co/city96/FLUX.1-dev-gguf/tree/main](https://huggingface.co/city96/FLUX.1-dev-gguf/tree/main)
-    * **License:** FLUX-1-dev Non-Commercial License
-    * **Size:** ~5 to 12.7 GB (depending on quantization)
-
-    For GGUF (quantized) model support, you will also need to install the following custom node into ComfyUI:
-
-    1.  Navigate to your ComfyUI custom nodes directory:
-        ```bash
-        cd <YourComfyUIDirectory>/custom_nodes/
-        ```
-    2.  Clone the repository:
-        ```bash
-        git clone https://github.com/city96/ComfyUI-GGUF.git
-        ```
-
-
-* **b) FLUX CLIP Models (Required for FLUX.1-dev):**
-    * **Directory:** `<YourComfyUIDirectory>/models/clip/`
-    * **File 1:** `t5xxl_fp8_e4m3fn.safetensors` ([URL](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors?download=true))
-    * **File 2:** `clip_l.safetensors` ([URL](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors?download=true))
-    * **License (for both CLIP models):** Apache 2.0
-    * **Combined Size:** ~5.5 GB
-
-* **c) FLUX VAE Model (Required for FLUX.1-dev):**
-    * **Directory:** `<YourComfyUIDirectory>/models/vae/`
-    * **Filename:** `ae.safetensors`
-    * **Target Filename:** `ae.sft` (Rename is necessary here!!)
-    * **Download URL:** [https://huggingface.co/black-forest-labs/FLUX.1-dev/](https://huggingface.co/black-forest-labs/FLUX.1-dev/)
-    * **License:** Apache 2.0
-    * **Size:** ~2.5 GB
-
-* **d) Guidance (ControlNet and/or FLUX.1-dev Depth LoRA):**
-    
-   *  FLUX ControlNet (Union - Depth/Canny):
-        * **Directory:** `<YourComfyUIDirectory>/models/controlnet/`
-        * **Target Filename:** `controlnet_flux1_union_pro.safetensors`
-        * **Download URL:** [https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro/resolve/main/diffusion_pytorch_model.safetensors?download=true](https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro/resolve/main/diffusion_pytorch_model.safetensors?download=true)
-        * **Action:** Download and **rename** to `controlnet_flux1_union_pro.safetensors`.
-        * **License:** FLUX-1-dev Non-Commercial License
-        * **Size:** ~6.5 GB
-    *  FLUX.1-dev Depth LoRA (alternative to ControlNet):
-        * **Directory:** `<YourComfyUIDirectory>/models/loras/`
-        * **Filename:** `flux1_depth_lora.safetensors`
-        * **Download URL:** [https://huggingface.co/black-forest-labs/FLUX.1-Depth-dev-lora/](https://huggingface.co/black-forest-labs/FLUX.1-Depth-dev-lora/)
-        * **License:** FLUX-1-dev Non-Commercial License
-        * **Size:** ~1.2 GB
- 
-* **e) FLUX.1 IPAdapter Custom Node (Enables IPAdapter for FLUX)**
-    * **Note:** This is required to use IPAdapter with the FLUX.1 model.
-    1.  Navigate to your ComfyUI custom nodes directory:
-        ```bash
-        cd <YourComfyUIDirectory>/custom_nodes/
-        ```
-    2.  Clone the repository:
-        ```bash
-        git clone https://github.com/Shakker-Labs/ComfyUI-IPAdapter-Flux.git
-        ```
-    3.  **Restart ComfyUI** after installation.
-
-* **f) FLUX.1 IPAdapter Model**
-    * **Directory:** `<YourComfyUIDirectory>/models/ipadapter-flux/`
-    * **Filename:** `ip-adapter.bin`
-    * **Download URL:** [https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter/resolve/main/ip-adapter.bin?download=true](https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter/resolve/main/ip-adapter.bin?download=true)
-    * **License:** FLUX-1-dev Non-Commercial License
-    * **Size:** ~6.5 GB
-
-**6. (Optional) Qwen Image Edit Setup**
-
-StableGen can interface with the experimental Qwen Image Edit 2509 workflow for rapid texture refinements. These components are large and require the ComfyUI GGUF loader.
+Qwen Image Edit 2509 textures and refines models with the Qwen workflows. These components are large and require the ComfyUI GGUF loader.
 
 * **a) Install the ComfyUI GGUF Loader (Custom Node)**
     1. Navigate to your ComfyUI custom nodes directory:
@@ -242,7 +157,7 @@ StableGen can interface with the experimental Qwen Image Edit 2509 workflow for 
     * **Qwen Image Lightning 4-Step (bf16):** [https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Lightning-4steps-V1.0-bf16.safetensors?download=true](https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Lightning-4steps-V1.0-bf16.safetensors?download=true)
     * Each LoRA is licensed under Apache 2.0 and is approximately 850 MB.
 
-**7. (Optional) Nunchaku Qwen Setup**
+**6. (Optional) Nunchaku Qwen Setup**
 
 For users with NVIDIA GPUs on Linux or Windows (WSL2 recommended for best performance, though native Windows support is improving), Nunchaku offers a highly optimized inference engine for Qwen models.
 
@@ -269,7 +184,7 @@ For users with NVIDIA GPUs on Linux or Windows (WSL2 recommended for best perfor
     * **License:** Apache 2.0
     * **Size:** ~12.7 GB
 
-**8. (Optional) TRELLIS.2 - Image/Text to 3D Setup**
+**7. (Optional) TRELLIS.2 - Image/Text to 3D Setup**
 
 Generate 3D meshes from a single image or text prompt. Models auto-download on first use (~2 GB each for shape and texture stages).
 
@@ -309,7 +224,7 @@ Generate 3D meshes from a single image or text prompt. Models auto-download on f
     * Keeping the isolated environment's packages in step with ComfyUI core's pinned versions, checked again on every ComfyUI start. After updating ComfyUI, `python installer.py <ComfyUI> --repair` re-applies everything.
     * Running BiRefNet background removal in fp32 to avoid a dtype mismatch.
 
-**9. (Optional) PBR Decomposition - Marigold IID Setup**
+**8. (Optional) PBR Decomposition - Marigold IID Setup**
 
 Decompose color textures into PBR material maps (roughness, metallic, normal, height, albedo). Models auto-download on first use.
 
@@ -336,9 +251,9 @@ Decompose color textures into PBR material maps (roughness, metallic, normal, he
     * **License:** GPL-3.0
     * **Size:** ~0.01 GB (models auto-download on first use, ~2 GB each)
 
-**10. (Optional) PBR Decomposition - StableDelight Setup**
+**9. (Optional) PBR Decomposition - StableDelight Setup**
 
-Adds a specular-free albedo extraction option for PBR decomposition. **Requires Marigold IID (step 9) to also be installed.**
+Adds a specular-free albedo extraction option for PBR decomposition. **Requires Marigold IID (step 8) to also be installed.**
 
 * **a) Install the ComfyUI_StableDelight_ll Custom Node**
     1.  Navigate to your ComfyUI custom nodes directory:
@@ -363,40 +278,9 @@ Adds a specular-free albedo extraction option for PBR decomposition. **Requires 
     * **License:** Apache 2.0
     * **Size:** ~3.3 GB
 
-**11. (Optional) FLUX.2 Klein Setup (Experimental)**
+**10. (Optional) PBR Decomposition - Marigold V2 Setup**
 
-> **⚠️ Experimental:** Klein is not yet fully stable - there are known issues with geometry guidance. Expect improvements in future updates.
-
-FLUX.2 Klein is a multi-reference image editing architecture from Black Forest Labs. No custom nodes required - all nodes are built into ComfyUI.
-
-* **a) Download the Klein 4B Diffusion Model (FP8)**
-    * **Directory:** `<YourComfyUIDirectory>/models/diffusion_models/`
-    * **Filename:** `flux-2-klein-base-4b-fp8.safetensors`
-    * **Download URL:** [https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4b-fp8/resolve/main/flux-2-klein-base-4b-fp8.safetensors?download=true](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4b-fp8/resolve/main/flux-2-klein-base-4b-fp8.safetensors?download=true)
-    * **License:** Apache 2.0
-    * **Size:** ~4.1 GB
-
-* **b) Download the Qwen 3 4B Text Encoder (bf16)**
-    * **Directory:** `<YourComfyUIDirectory>/models/text_encoders/`
-    * **Filename:** `qwen_3_4b.safetensors`
-    * **Download URL:** [https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors?download=true](https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors?download=true)
-    * **License:** Apache 2.0
-    * **Size:** ~8.1 GB
-
-* **c) Download the FLUX.2 VAE**
-    * **Directory:** `<YourComfyUIDirectory>/models/vae/`
-    * **Filename:** `flux2-vae.safetensors`
-    * **Download URL:** [https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors?download=true](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors?download=true)
-    * **License:** Apache 2.0
-    * **Size:** ~321 MB
-
-* **Total FLUX.2 Klein download size:** ~12.4 GB
-* **Estimated VRAM requirement:** ~13 GB
-
-
-**12. (Optional) PBR Decomposition - Marigold V2 Setup**
-
-Marigold V2 estimates albedo and normal maps with LoRAs on Qwen Image Edit 2509. It uses ComfyUI core nodes (ComfyUI from September 2026 or newer); roughness and metallic still come from the Marigold IID node (section 9).
+Marigold V2 estimates albedo and normal maps with LoRAs on Qwen Image Edit 2509. It uses ComfyUI core nodes (ComfyUI from September 2026 or newer); roughness and metallic still come from the Marigold IID node (section 8).
 
 * Download from the [Comfy-Org/marigold-v2-0](https://huggingface.co/Comfy-Org/marigold-v2-0) repository, keeping its folder layout under `<YourComfyUIDirectory>/models/`:
     * `diffusion_models/qwen_image_edit_2509_int8_convrot.safetensors` (~19.5 GB)
@@ -406,7 +290,7 @@ Marigold V2 estimates albedo and normal maps with LoRAs on Qwen Image Edit 2509.
 * **License:** Apache 2.0
 * **Total download size:** ~23.3 GB
 
-**13. (Optional) Qwen Image 2.1 Setup**
+**11. (Optional) Qwen Image 2.1 Setup**
 
 Qwen Image 2.1 uses ComfyUI core nodes (ComfyUI from September 2026 or newer). StableGen expects the text encoder and VAE under these exact file names.
 
@@ -416,7 +300,7 @@ Qwen Image 2.1 uses ComfyUI core nodes (ComfyUI from September 2026 or newer). S
 * All three are in the [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) repository, in the folders of the same names.
 * **License:** [Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE), non-commercial use only (research or evaluation).
 
-**14. (Optional) SkinTokens Auto-Rigging Setup**
+**12. (Optional) SkinTokens Auto-Rigging Setup**
 
 * **a) Install the custom node**
     ```bash
@@ -431,3 +315,36 @@ Qwen Image 2.1 uses ComfyUI core nodes (ComfyUI from September 2026 or newer). S
 * **c) Restart ComfyUI.**
 * **License:** GPL-3.0 (node); [SkinTokens](https://github.com/VAST-AI-Research/SkinTokens) code and [weights](https://huggingface.co/VAST-AI/SkinTokens) MIT
 * **Size:** ~9 GB including the environment
+
+**13. (Optional) Qwen Image 2.1 Turbo Setup (Experimental)**
+
+Qwen Image 2.1 Turbo is the few-step variant of Qwen Image 2.1 and uses the same text encoder and VAE (section 11). It uses ComfyUI core nodes.
+
+* **a) Diffusion model:** `qwen_image_2.1_turbo_int8_convrot.safetensors` in `<YourComfyUIDirectory>/models/diffusion_models/` (~6.9 GB)
+* **b) Text encoder and VAE:** `qwen3vl_8b_w4a8.safetensors` in `models/text_encoders/` and `qwen_image_2.1_vae_bf16.safetensors` in `models/vae/`, as for Qwen Image 2.1 (~7.0 GB, skip them if you already have them)
+* All files are in the [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) repository, in the folders of the same names.
+* **License:** [Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE), non-commercial use only (research or evaluation).
+* **Total download size:** ~13.9 GB (~6.9 GB with Qwen Image 2.1 already installed)
+
+**14. (Optional) MOSS Image Setup (Experimental)**
+
+MOSS Image uses ComfyUI core nodes from ComfyUI 0.42 on; its color/depth control adapter needs ComfyUI 0.42.3 or newer. StableGen expects these file names.
+
+* **a) Diffusion model:** `moss_image_sft_int8_convrot.safetensors` in `<YourComfyUIDirectory>/models/diffusion_models/` (~5.2 GB)
+* **b) Text encoder:** `qwen3.5_9b_int8_convrot.safetensors` in `<YourComfyUIDirectory>/models/text_encoders/` (~9.3 GB)
+* **c) VAE:** `flux2-vae_small.safetensors` in `<YourComfyUIDirectory>/models/vae/` (~0.2 GB)
+* **d) Color/depth control adapter:** `moss_image_color_depth_control.safetensors` in `<YourComfyUIDirectory>/models/loras/` (~0.3 GB)
+* All four are in the [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image) repository, in the folders of the same names.
+* **License:** Apache 2.0
+* **Total download size:** ~15.0 GB
+
+**15. (Optional) FIBO 2.0 Edit Setup (Experimental)**
+
+Bria FIBO 2.0 Edit uses ComfyUI core nodes and needs a ComfyUI build with native FIBO 2.0 support (the master branch since October 2026). StableGen expects these file names.
+
+* **a) Diffusion model:** `fibo2_edit_turbo_int8_convrot.safetensors` in `<YourComfyUIDirectory>/models/diffusion_models/` (~8.0 GB)
+* **b) Text encoder:** `qwen3vl_4b_int8_convrot.safetensors` in `<YourComfyUIDirectory>/models/text_encoders/` (~4.6 GB)
+* **c) VAE:** `flux2-vae.safetensors` in `<YourComfyUIDirectory>/models/vae/` (~0.3 GB)
+* All three are in the [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0) repository, in the folders of the same names.
+* **License:** [CC BY-NC 4.0](https://huggingface.co/briaai/Fibo-2.0-edit-turbo), non-commercial use only; commercial use needs an agreement with Bria.
+* **Total download size:** ~13.0 GB

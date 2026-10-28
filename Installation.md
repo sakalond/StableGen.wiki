@@ -53,10 +53,14 @@ If you omit the path, the script asks for it. It checks that the folder contains
 | 8 | TRELLIS.2 | The ComfyUI-TRELLIS2 custom node and its Python environment. The models (about 15.4 GB) download on first use. | 20.4 GB |
 | 9 | Marigold IID | The Marigold node for PBR extraction. Its models download on first use. | 0.01 GB |
 | 10 | StableDelight | The StableDelight node and model, plus the Marigold node. | 3.3 GB |
-| 11 | FLUX.2 Klein | The FLUX.2 Klein 4B model, text encoder and VAE. FLUX.2 Klein is deprecated; see [Architectures and presets](Architectures-and-presets). | 12.4 GB |
 | 12 | Marigold V2 | Optional Marigold V2 albedo and normal models: the int8 Qwen Image Edit 2509 base plus LoRAs, VAEs and conditionings. Uses ComfyUI core nodes (September 2026 or newer). See [PBR maps](PBR-maps). | 23.3 GB |
 | 13 | Qwen Image 2.1 | The Qwen Image 2.1 int8 model, its Qwen3-VL 8B text encoder (`qwen3vl_8b_w4a8.safetensors`) and VAE (`qwen_image_2.1_vae_bf16.safetensors`), the file names StableGen expects. Uses ComfyUI core nodes (September 2026 or newer). | 14.3 GB |
 | 14 | SkinTokens | The StableGen SkinTokens node for [auto-rigging](Rigging-and-animation). Its setup builds SkinTokens in a separate Python environment with its own PyTorch and downloads the checkpoints, leaving ComfyUI's Python untouched. Needs an NVIDIA GPU. | 9.0 GB |
+| 15 | Qwen Image 2.1 Turbo (experimental) | The Qwen Image 2.1 Turbo int8 model, plus the Qwen Image 2.1 text encoder and VAE unless package 13 installed them. | 13.9 GB |
+| 16 | MOSS Image (experimental) | The MOSS-Image int8 model, its Qwen3.5 9B text encoder, VAE and color/depth control adapter. Needs ComfyUI 0.42.3 or newer. | 15.0 GB |
+| 17 | FIBO 2.0 Edit (experimental) | The Bria FIBO 2.0 Edit Turbo int8 model, its Qwen3-VL 4B text encoder and the FLUX.2 VAE. Needs a ComfyUI build with native FIBO 2.0 support (master branch, October 2026). | 13.0 GB |
+
+The [experimental architectures](Architectures-and-presets#experimental-architectures) use ComfyUI core nodes, so no custom nodes are installed for them. Package 11 installs the deprecated FLUX.2 Klein and is kept only for existing setups.
 
 Sizes include first-use downloads where noted. The first run that needs those models takes longer.
 
@@ -71,16 +75,20 @@ Common combinations:
 | Mesh generation and Qwen texturing | 6 and 8 |
 | Prompt to a rigged character | 8, 13 and 14 |
 | Add PBR extraction to a Qwen setup | 10 (packages 3 and 4 already include it) |
+| Try the experimental architectures | 15, 16 and 17 |
 
-The installer shows a license notice and asks you to acknowledge it for two packages:
+The installer shows a license notice and asks you to acknowledge it for these packages:
 - **TRELLIS.2 (8):** NVIDIA libraries used by its native texture mode. See [TRELLIS.2 third-party licenses](TRELLIS.2-mesh-generation#third-party-licenses).
-- **Qwen Image 2.1 (13):** released under the [Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE), which allows non-commercial use only (research or evaluation). Qwen Image Edit 2509 is Apache 2.0.
+- **Qwen Image 2.1 (13) and Qwen Image 2.1 Turbo (15):** released under the [Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE), which allows non-commercial use only (research or evaluation). Qwen Image Edit 2509 is Apache 2.0.
+- **FIBO 2.0 Edit (17):** released under [CC BY-NC 4.0](https://huggingface.co/briaai/Fibo-2.0-edit-turbo), non-commercial use only; commercial use needs an agreement with Bria.
+
+MOSS Image (16) is Apache 2.0.
 
 The [SkinTokens](https://github.com/VAST-AI-Research/SkinTokens) code and [model weights](https://huggingface.co/VAST-AI/SkinTokens) are MIT-licensed.
 
 Custom nodes are installed at the commits StableGen was tested with. Nodes you already have are left at their current version with a note in the summary; add `--update-nodes` to move them to the tested commits.
 
-FLUX.1 is not covered by the installer; see [Manual installation](Manual-installation). FLUX.1 is deprecated. To install everything by hand instead, follow the same page.
+To install everything by hand instead, follow [Manual installation](Manual-installation).
 
 ### Command-line options
 

@@ -58,7 +58,9 @@ This changes only the color mix. It does not mark earlier views as more reliable
 
 At depth boundaries, such as a hand in front of a dress, each generated image paints the foreground color right up to the silhouette. A small misalignment between the image and the mesh then spills that color onto the surface behind. The **Depth/Part Projection Guard** (DPPG) stops each camera from projecting in a band along depth and object or material boundaries, so cameras that see the hidden surface cleanly fill it instead. It is off by default and part of the **Precise+** presets.
 
-![A close-up of the same projection with the guard off and on: without it, the outline of the arm is painted onto the dress behind it](images/blending/dppg.webp)
+![A red column and a blue sphere in front of a tiled wall, projected from three views whose images paint the objects about 10 pixels too wide. Left: one of those views. Middle: with the guard off, each view leaves red and blue outlines of the objects on the wall behind them. Right: with the guard on, the wall is clean](images/blending/dppg.webp)
+
+In this synthetic scene, each of the three views paints the objects about 10 pixels wider than the geometry. The figure uses a **Background margin** of 20 px; widen the margin when generated views are misaligned by more than the default 3 px.
 
 | Setting | Default | Effect |
 |---|---|---|

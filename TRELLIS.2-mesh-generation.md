@@ -142,6 +142,6 @@ The NVIDIA libraries nvdiffrast and nvdiffrec are used only when **Texture mode*
 The other texture modes do not introduce these restrictions:
 
 - **None** (shape only) does not use nvdiffrast or nvdiffrec. All other pipeline components are permissively licensed (MIT or Apache 2.0, plus the DINOv3 License).
-- **Projection-based texture modes** (SDXL, Qwen Image Edit and the others) do not use nvdiffrast or nvdiffrec. The license terms of the selected diffusion model apply as usual; for example, FLUX.1-dev has its own license terms, separate from the TRELLIS.2 pipeline.
+- **Projection-based texture modes** (SDXL, Qwen Image Edit and the others) do not use nvdiffrast or nvdiffrec. The license terms of the selected diffusion model apply as usual; for example, Qwen Image 2.1 and FIBO 2.0 Edit are for non-commercial use only, independently of the TRELLIS.2 pipeline.
 
 If you need to use the Native (TRELLIS.2) texture mode commercially, contact NVIDIA about commercial licensing for nvdiffrast and nvdiffrec.

@@ -24,15 +24,7 @@ The same mesh, ten cameras, prompt and seed with each texturing architecture, us
 
 **MOSS Image**, **Qwen Image 2.1 Turbo** and **FIBO 2.0 Edit** are new; their results and settings may still change. They are shown by default. Disable **Enable Experimental Architectures** in the add-on preferences to hide them and their presets. A file saved with an experimental architecture keeps that selection while the option is off, but you must enable it again to apply its presets.
 
-`installer.py` does not set these up yet. Place the files in the ComfyUI `models` folders:
-
-| Architecture | Files | Source |
-|---|---|---|
-| Qwen Image 2.1 Turbo | `diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors`, plus the Qwen Image 2.1 text encoder and VAE | [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) |
-| MOSS Image | `diffusion_models/moss_image_sft_int8_convrot.safetensors`, `text_encoders/qwen3.5_9b_int8_convrot.safetensors`, `vae/flux2-vae_small.safetensors`, `loras/moss_image_color_depth_control.safetensors` | [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image) |
-| FIBO 2.0 Edit | `diffusion_models/fibo2_edit_turbo_int8_convrot.safetensors`, `text_encoders/qwen3vl_4b_int8_convrot.safetensors`, `vae/flux2-vae.safetensors` | [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0) |
-
-MOSS Image needs ComfyUI 0.42 or newer (0.42.3 for depth control). FIBO 2.0 Edit needs a ComfyUI build with native FIBO 2.0 support, which is on the master branch since October 2026.
+Install their models with packages 15 (Qwen Image 2.1 Turbo), 16 (MOSS Image) and 17 (FIBO 2.0 Edit) of `installer.py`; see [Installation](Installation#2-install-comfyui-dependencies), or [Manual installation](Manual-installation) (sections 13 to 15) to place the files by hand. All three use ComfyUI core nodes: MOSS Image needs ComfyUI 0.42.3 or newer, and FIBO 2.0 Edit a ComfyUI build with native FIBO 2.0 support, which is on the master branch since October 2026.
 
 ### Deprecated architectures
 
@@ -126,10 +118,6 @@ The same six strategies as Qwen Image 2.1 (**Precise**, **Precise+**, **Safe**, 
 | Alt (Qwen Alt (Mesh + Texture)) | Mesh + texture, Qwen Image Edit | General-purpose Qwen pipeline with additional context renders. |
 | Voronoi (Qwen Voronoi (Mesh + Texture)) | Mesh + texture, Qwen Image Edit | Hard camera segmentation during generation, then soft blending. |
 | Default (Trellis.2 (Mesh Only)) | Mesh only | Geometry only. |
-
-### FLUX.2 Klein (4, deprecated)
-
-Precise, Safe, Alt and Voronoi (legacy names **Klein Precise** and so on) follow the same strategies as the Qwen presets of the same names.
 
 ## Saving your own presets
 
