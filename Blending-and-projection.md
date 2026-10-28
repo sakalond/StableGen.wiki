@@ -14,7 +14,7 @@ Each point takes the weighted average of the cameras' colors. A point seen by on
 
 To see how your own cameras blend, turn on **Enable Debug Settings** in the add-on preferences and choose **View colors** on the **Diagnostics** page (**Solid Colors** in the legacy panel). It projects one solid color per camera through the same projection as generation, without generating anything. The figures below use it on a sphere with four cameras.
 
-Blending settings affect generation as well as the finished texture: in **Generate Sequentially** and the Qwen workflows, each new view receives a render of the texture blended so far as context. After generating, **Reproject** (in the footer) rebuilds the projection from the saved images with the current settings, without generating anything. Settings whose tooltip says "Reproject to apply" take effect only after reprojecting.
+Blending settings affect generation as well as the finished texture: in **Generate Sequentially** and the image-editing workflows, each new view receives a render of the texture blended so far as context. After generating, **Reproject** (in the footer) rebuilds the projection from the saved images with the current settings, without generating anything. Settings whose tooltip says "Reproject to apply" take effect only after reprojecting.
 
 ## Angle rejection
 

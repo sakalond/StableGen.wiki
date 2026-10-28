@@ -9,9 +9,9 @@ Every workflow works from the scene cameras: StableGen renders guidance images f
 
 The settings specific to the current workflow are in the **Mode settings** section of the **Texture** page.
 
-## SDXL workflows
+## Text-to-image workflows
 
-SDXL and MOSS Image use these workflows.
+SDXL and MOSS Image use these workflows. The model draws each view from the prompt, steered by depth and other guidance maps through ControlNet (SDXL) or a control adapter (MOSS Image). In sequential generation, each view inpaints only what earlier views have not covered.
 
 | Workflow | What it does |
 |---|---|
@@ -57,18 +57,18 @@ Point one or more cameras at the area to change and describe the change. The new
 
 UV Inpaint works on baked UV textures. Bake first with your preferred unwrap so that the inpainting does not have to unwrap during generation; the **Uv Inpainting** preset description recommends this. **Allow updating textured areas** lets the model also change areas that already have texture. **Ask for Object Specific Prompts** uses a separate prompt for each object instead of the shared prompt.
 
-## Qwen workflows
+## Image-editing workflows
 
-With **Qwen Image Edit**, **Qwen Image 2.1**, **Qwen Image 2.1 Turbo** or **FIBO 2.0 Edit**, the workflow menu offers four entries:
+**Qwen Image Edit**, **Qwen Image 2.1**, **Qwen Image 2.1 Turbo** and **FIBO 2.0 Edit** use these workflows. The model receives images for each view, such as a guidance map, earlier views or a render of the current texture, and edits them following an instruction. The workflow menu offers four entries:
 
 | Workflow | What it does |
 |---|---|
-| Generate | Generates new per-camera images. The Qwen presets generate the views sequentially. |
+| Generate | Generates new per-camera images. The presets of these architectures generate the views sequentially. |
 | Refine | Restyles the existing texture across all views. |
 | Local Edit | Changes the areas the cameras point at and blends them over the existing material, as Local Edit above. |
 | Masked Edit | Regenerates only a painted region. See [Masked Edit](Masked-Edit). |
 
-Qwen workflows are guided by reference images rather than ControlNet and IPAdapter. They are configured in the **Image guidance** section:
+These workflows are guided by reference images rather than ControlNet and IPAdapter. They are configured in the **Image guidance** section:
 
 | Setting | Purpose |
 |---|---|
@@ -81,11 +81,11 @@ Qwen workflows are guided by reference images rather than ControlNet and IPAdapt
 
 In Refine and Local Edit, **Use Previous Refined View** adds the last edited view as a reference and **Use Depth Map** adds the depth map as structural guidance.
 
-Qwen sends instruction prompts to the model in addition to your text. Enable **Custom Guidance Prompts** to edit them; the reset buttons restore the defaults.
+StableGen sends instruction prompts to the model in addition to your text. Enable **Custom Guidance Prompts** to edit them; the reset buttons restore the defaults.
 
 ## Regenerating selected views
 
-After a generation, select one or more cameras. The generate button changes to **Regenerate selected views**, which regenerates only those views and keeps the others. It requires a previous generation and is available when the workflow is Generate Separately or Generate Sequentially; Qwen **Generate** qualifies because the Qwen presets run it sequentially. Click **All views** in the footer to clear the camera selection.
+After a generation, select one or more cameras. The generate button changes to **Regenerate selected views**, which regenerates only those views and keeps the others. It requires a previous generation and is available when the workflow is Generate Separately or Generate Sequentially; **Generate** in the image-editing workflows qualifies because their presets run it sequentially. Click **All views** in the footer to clear the camera selection.
 
 ![With one camera selected, the main button reads Regenerate selected views (1), and All views (2) clears the selection](images/generation-modes/regenerate.png)
 

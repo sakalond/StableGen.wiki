@@ -7,14 +7,14 @@ Tags in the menu, and beside the selected architecture, show what each one does.
 | Architecture | Checkpoint list comes from | Guidance | Notes |
 |---|---|---|---|
 | SDXL | `models/checkpoints` | ControlNet (Depth, Canny, Normal) and IPAdapter | Supports every [generation mode](Generation-modes). |
-| MOSS Image | `models/diffusion_models`, filtered to MOSS-Image files | Depth through the MOSS color/depth control adapter | Experimental. Runs the SDXL workflows (Sequentially, Local Edit, UV Inpaint and the others) without ControlNet, IPAdapter or LoRA units. Apache-2.0. |
-| Qwen Image Edit | `models/diffusion_models` and GGUF models | Reference images: a guidance map, previous or initial views, or an external style image | Uses the Qwen workflows: Generate, Refine, Local Edit and Masked Edit. |
+| MOSS Image | `models/diffusion_models`, filtered to MOSS-Image files | Depth through the MOSS color/depth control adapter | Experimental. Runs the text-to-image workflows (Sequentially, Local Edit, UV Inpaint and the others) without ControlNet, IPAdapter or LoRA units. Apache-2.0. |
+| Qwen Image Edit | `models/diffusion_models` and GGUF models | Reference images: a guidance map, previous or initial views, or an external style image | Uses the image-editing workflows: Generate, Refine, Local Edit and Masked Edit. |
 | Qwen Image 2.1 | `models/diffusion_models`, filtered to Qwen Image 2.1 files | As Qwen Image Edit | The presets prompt for RGBA views; transparent pixels are excluded from projection. Non-commercial use only ([Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE)). |
 | Qwen Image 2.1 Turbo | `models/diffusion_models`, filtered to Qwen Image 2.1 Turbo files | As Qwen Image Edit | Experimental. The few-step Turbo model with the Qwen Image 2.1 workflows, text encoder and VAE; its presets sample 8 steps at CFG 1. Same license as Qwen Image 2.1. |
-| FIBO 2.0 Edit | `models/diffusion_models`, filtered to FIBO files | As Qwen Image Edit | Experimental. Bria FIBO 2.0 Edit Turbo with the Qwen workflows; its presets sample 4 steps at CFG 1 and generate at 1 MP, since above about 1 MP FIBO redraws the subject smaller and the views no longer line up with the mesh. Non-commercial use only (CC BY-NC 4.0). |
+| FIBO 2.0 Edit | `models/diffusion_models`, filtered to FIBO files | As Qwen Image Edit | Experimental. Bria FIBO 2.0 Edit Turbo with the image-editing workflows; its presets sample 4 steps at CFG 1 and generate at 1 MP, since above about 1 MP FIBO redraws the subject smaller and the views no longer line up with the mesh. Non-commercial use only (CC BY-NC 4.0). |
 | TRELLIS.2 | — | — | Asset generation: builds a mesh from an image or prompt, then optionally textures it with one of the other architectures. See [TRELLIS.2](TRELLIS.2-mesh-generation). |
 
-The Qwen workflows (Qwen Image Edit, Qwen Image 2.1, Qwen Image 2.1 Turbo and FIBO 2.0 Edit) do not offer Grid or UV Inpaint. See [Generation modes](Generation-modes#qwen-workflows).
+The image-editing workflows (Qwen Image Edit, Qwen Image 2.1, Qwen Image 2.1 Turbo and FIBO 2.0 Edit) do not offer Grid or UV Inpaint. See [Generation modes](Generation-modes#image-editing-workflows).
 
 ![The same untextured treasure chest, cameras and prompt textured with each texturing architecture, a full view above a close-up of the lock: SDXL gives blackened iron bands with ornate brass studs and an engraved lock plate; MOSS Image worn bronze bands on dark oak; Qwen Image Edit bright, hand-painted gold on dark red wood; Qwen Image 2.1 brushed brass on brown oak; Qwen Image 2.1 Turbo polished yellow brass on dark wood; FIBO 2.0 Edit aged bronze on gray weathered planks](images/architectures/comparison.webp)
 
