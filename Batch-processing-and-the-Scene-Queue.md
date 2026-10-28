@@ -10,15 +10,17 @@ StableGen has three ways to process many assets without supervision:
 
 Enable **Enable Scene Queue** in the add-on preferences. In the StableGen panel, open **Scene queue** from the **More** menu.
 
+![The Scene queue page with 49 queued scenes: the selected item and its status, the list editor and move buttons, (1) Add Scene and (2) Process Queue](images/batch/queue.png)
+
 ### Adding scenes
 
-Set up a scene completely, including cameras, prompt and preset, then click **Add Scene**. Enter a short name; it defaults to the start of the prompt. StableGen saves a copy of the current `.blend` file to `<output directory>/queue_jobs/<name>_<date>_<time>.blend` and adds it to the list. The open file is not changed, and later edits to it do not affect the queued copy. You can continue editing the scene and add it again with different settings.
+Set up a scene completely, including cameras, prompt and preset, then click **Add Scene** (1). Enter a short name; it defaults to the start of the prompt. StableGen saves a copy of the current `.blend` file to `<output directory>/queue_jobs/<name>_<date>_<time>.blend` and adds it to the list. The open file is not changed, and later edits to it do not affect the queued copy. You can continue editing the scene and add it again with different settings.
 
 An output directory must be set before you can add scenes.
 
 ### Processing
 
-Click **Process Queue**. For each pending item, StableGen opens its snapshot, runs the generation and saves the snapshot when it finishes. Scenes with the TRELLIS.2 architecture run the full mesh pipeline (with the preview gallery turned off); other scenes run texturing with all cameras.
+Click **Process Queue** (2). For each pending item, StableGen opens its snapshot, runs the generation and saves the snapshot when it finishes. Scenes with the TRELLIS.2 architecture run the full mesh pipeline (with the preview gallery turned off); other scenes run texturing with all cameras.
 
 A failed item is retried from a fresh copy of its snapshot, up to three attempts in total. After that it is marked as failed with the reason, and the queue moves on. Items already completed are skipped when you process the queue again.
 

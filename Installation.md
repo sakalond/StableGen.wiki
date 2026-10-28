@@ -129,14 +129,17 @@ The add-on bundles its Python dependencies as wheels, so nothing else needs to b
 
 Open **Edit > Preferences > Add-ons > StableGen**. In the StableGen panel, the gear icon in the panel header opens the same page.
 
+![The StableGen add-on preferences: (1) Output Directory and (2) Server Address with its refresh button, then the interface and feature options](images/installation/prefs.png)
+
 | Preference | Purpose |
 |---|---|
-| Output Directory | Folder where StableGen saves generated images, bakes and exports. Generation is disabled until this is set to an existing folder. See [Output files](Output-files). |
-| Server Address | Host and port of the ComfyUI server. Default `127.0.0.1:8188`. The refresh button next to it checks the connection and reloads the model lists. |
+| Output Directory (1) | Folder where StableGen saves generated images, bakes and exports. Generation is disabled until this is set to an existing folder. See [Output files](Output-files). |
+| Server Address (2) | Host and port of the ComfyUI server. Default `127.0.0.1:8188`. The refresh button next to it checks the connection and reloads the model lists. |
 | Use Legacy Panel | Show the original sidebar panel instead of the current one. **Reset Tips** shows dismissed hints again. |
 | Save Blend File | Save a copy of the `.blend` file with packed textures in the output folder after each generation. |
 | Enable 3D Printing | Show the 3D printing palette and exporters. See [Export](Export#3d-printing). |
 | Enable Experimental Texturing Features | Show research controls and let their saved values take effect. |
+| Enable Experimental Architectures | Show MOSS Image, Qwen Image 2.1 Turbo and FIBO 2.0 Edit and their presets. On by default. See [Architectures and presets](Architectures-and-presets#experimental-architectures). |
 | Enable Deprecated Architectures | Show FLUX.1 and FLUX.2 Klein and their presets. |
 | Enable Scene Queue | Show the Scene Queue. See [Batch processing](Batch-processing-and-the-Scene-Queue#scene-queue). |
 | ControlNet Model Assignments | Which guidance types (Depth, Canny, Normal) each ControlNet model on the server supports. Refresh the list after adding models. StableGen guesses the types from the file names; correct any that are wrong. |

@@ -14,6 +14,7 @@ StableGen is a Blender add-on that generates and textures 3D assets through a [C
 |---|---|
 | [Architectures and presets](Architectures-and-presets) | Supported model architectures, the built-in presets and saving your own. |
 | [Generation modes](Generation-modes) | The texture workflows: Separately, Sequentially, Grid, Refine, Local Edit, Masked Edit and UV Inpaint. |
+| [Blending and projection](Blending-and-projection) | How overlapping camera views are weighted and combined, and the Depth/Part Projection Guard. |
 | [Masked Edit](Masked-Edit) | Painting a selection on the model and regenerating only that region. |
 | [Cameras](Cameras) | Adding and placing cameras, per-camera resolution, generation order and view prompts. |
 | [PBR maps](PBR-maps) | Extracting roughness, metallic, normal and other maps, and baking them. |

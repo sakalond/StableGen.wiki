@@ -1,5 +1,5 @@
 Masked Edit changes only a painted region of an existing texture. It is available
-for the SDXL, Qwen Image Edit and Qwen Image 2.1 architectures. See
+for the SDXL, MOSS Image, Qwen Image Edit, Qwen Image 2.1, Qwen Image 2.1 Turbo and FIBO 2.0 Edit architectures. See
 [Generation modes](Generation-modes) for the other texture workflows.
 
 In the StableGen panel, choose **Masked Edit** as the **Texture workflow** on the
@@ -9,6 +9,8 @@ commands appear below the workflow selector, and the remaining controls are in t
 **Use Legacy Panel** enabled in the preferences, the same controls appear in a
 separate **Masked Edit** sidebar panel. The controls remain available in Object
 Mode and Texture Paint Mode so they can be used while painting the selection.
+
+![Masked Edit while painting: the viewport shows the selection mask (the jacket white, the rest black), and the panel's controls are numbered like the steps below: 1 Target objects with Finish Painting and Clear Mask, 2 Edit instructions, 3 Edit painted selection](images/masked-edit/workflow.png)
 
 1. Set **Target objects** (**Paint Targets** in the legacy panel) to **All Visible** for a complete character, or **Selected** for
    selected mesh objects, then click **Paint Selection**. White selects a surface;
@@ -28,6 +30,8 @@ Mode and Texture Paint Mode so they can be used while painting the selection.
 4. Inspect the result and choose **Apply** or **Discard**. Apply retains the
    projection layers; normal StableGen baking can flatten them afterwards.
    Discard restores the original mesh and material datablocks.
+
+   ![The edited courier with its new tech jacket, and the footer's Apply and Discard buttons (4)](images/masked-edit/apply-discard.webp)
 
 Each mesh gets its own packed mask image and a separate non-overlapping mask UV
 map. Existing texture UVs are preserved. **Mask Resolution** defaults to 4096 and
@@ -61,6 +65,8 @@ target-first form prevents short phrases such as "make this triangle golden" fro
 being applied to a similar unselected shape. The user does not need to mention the
 marker or its color. The overlay is excluded from the reference latent chain.
 
+![One view of a Masked Edit that turns the yellow jacket into a black tech jacket with cyan neon piping: the clean render Qwen receives as image 1, the selection guide with the magenta overlay as image 2, Qwen's output, and the result written into the selection only](images/masked-edit/qwen-inputs.webp)
+
 Enable **Custom Guidance Prompt** to edit the complete driving prompt sent to
 Qwen. Use `{main_prompt}` where the contents of the **Edit** field should be
 inserted. The reset button restores the tested request-first template. The custom
@@ -87,6 +93,17 @@ the original painted UV selection remains a strict projection boundary. Positive
 expansion intentionally permits projection into the immediately surrounding visible
 surface. The generation mask can extend farther for model context. The original material's Principled or
 emission shader remains around the edited color, preserving its other inputs.
+
+On PBR materials, **Update PBR Maps** (on by default) extracts new maps from the edited views
+after the last view, with the [PBR map](PBR-maps) settings, and layers them exactly where the
+color changed: roughness, metallic, normal and height where the material has them, and albedo
+when it replaces the base color. With **Emission** enabled in the PBR settings, glowing parts of
+the edit, such as neon trim or screens, become emission even on a material that had none; the
+**HSV Threshold** method keeps the glow's painted color. Shader AO still darkens the edited
+region. Albedo extraction removes glow and reflections, so for an edit whose look depends on them,
+such as mirror chrome, turn **Update PBR Maps** off to keep the painted colors.
+
+![The edited view and the maps Update PBR Maps extracted from it: albedo, roughness, metallic, normal, height and emission (the neon piping)](images/masked-edit/pbr-update.webp)
 
 Changes inside the selection can still be misplaced by the model. Spatial
 alignment is not guaranteed by a language instruction. A mismatched output size

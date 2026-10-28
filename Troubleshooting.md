@@ -11,6 +11,8 @@ Check that the add-on is installed and enabled under **Edit > Preferences > Add-
 
 The button, or the status line above it in the StableGen panel, states the reason.
 
+![The panel footer while ComfyUI is offline: (1) the status line names the problem and the server address, the generate button is disabled, and (2) the refresh button checks the server again](images/troubleshooting/offline.png)
+
 | Message | Fix |
 |---|---|
 | Output Path Invalid | Set **Output Directory** in the preferences to a folder that exists. |
@@ -36,7 +38,8 @@ The **Checkpoint** list is read from different ComfyUI folders depending on the 
 | Architecture | Folder |
 |---|---|
 | SDXL | `models/checkpoints` |
-| Qwen Image Edit, Qwen Image 2.1 | `models/diffusion_models` (and `models/unet` for GGUF files) |
+| Qwen Image Edit | `models/diffusion_models` (and `models/unet` for GGUF files) |
+| Qwen Image 2.1, Qwen Image 2.1 Turbo, MOSS Image, FIBO 2.0 Edit | `models/diffusion_models`, filtered by file name (for example `qwen_image_2.1_turbo`, `moss_image`, `fibo`) |
 
 After adding models, click the refresh button next to **Checkpoint**. If ComfyUI reports a missing model during generation, the preset expects a file you do not have, usually a ControlNet or LoRA. Run `installer.py` with the matching package, or check the file names in [Manual installation](Manual-installation). Restart ComfyUI after adding custom nodes.
 

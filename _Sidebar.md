@@ -8,6 +8,7 @@
 **Texturing**
 - [Architectures and presets](Architectures-and-presets)
 - [Generation modes](Generation-modes)
+- [Blending and projection](Blending-and-projection)
 - [Masked Edit](Masked-Edit)
 - [Cameras](Cameras)
 - [PBR maps](PBR-maps)

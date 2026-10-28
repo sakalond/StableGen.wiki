@@ -1,12 +1,12 @@
 StableGen generates one image per scene camera and projects it onto the meshes, so the cameras decide which surfaces receive texture and from which direction. Every camera in the scene is used. There is no fixed limit on the number of cameras; more cameras give better coverage but take longer.
 
-The camera commands are in the panel toolbar. The **Cameras** page lists the scene cameras with their generated images, view prompts and generation order.
+The camera commands are in the panel toolbar, which is shown with every architecture, TRELLIS.2 included. The **Cameras** page lists the scene cameras with their generated images, view prompts and generation order. The eye button on a camera card selects that camera and looks through it in the viewport.
 
 ## Add Cameras
 
 **Add cameras** opens a dialog for placing a set of cameras around the subject. By default it first removes all existing cameras (**Remove Existing Cameras**).
 
-<!-- screenshot: add-cameras-dialog -->
+![The Add Cameras dialog with its default settings](images/quick-start/add-cameras.webp)
 
 ### Placement modes
 
@@ -18,6 +18,8 @@ The camera commands are in the panel toolbar. The **Cameras** page lists the sce
 | Auto (PCA Axes) | Places cameras along the mesh's principal axes. Produces at most six directions. |
 | Auto (Greedy Coverage) | Adds cameras one at a time, each covering the most new surface, until **Coverage Target** is reached or **Max Cameras** cameras exist. Determines the count itself. |
 | Fan from Camera | Spreads cameras in an arc of **Fan Angle** degrees around the active camera's position. |
+
+![The six placement modes on the same character: Orbit Ring and Fan from Camera spread from a reference camera in front of it, Sphere Coverage distributes eight cameras evenly, and the three Auto modes choose directions from the mesh](images/cameras/placement-modes.webp)
 
 Orbit Ring and Fan from Camera use the active camera, or the current view if there is none, as the reference, and its distance from the center as the radius. **Center Type** selects whether the center is the active object or the view center.
 
@@ -77,6 +79,8 @@ The **Cameras** page lists cameras in generation order. Without a custom order, 
 
 To set a custom order, drag a camera card by its handle, or click **Sort…** and choose a strategy. Either action enables **Custom generation order**.
 
+![The generation order list on the Cameras page: each card has a drag handle, and the Sort menu lists the ordering strategies](images/cameras/sort.png)
+
 | Strategy | Order |
 |---|---|
 | Alphabetical (Original) | By name. |
@@ -94,8 +98,12 @@ A view prompt is extra text for one camera, such as `front view` or `close-up on
 
 There are three ways to edit view prompts:
 
-- **Collect camera prompts** in the toolbar steps through the selected cameras, or all cameras, and asks for a prompt for each.
-- On the **Cameras** page, select a camera card and edit its **View prompt** field.
-- In the viewport, click the page icon on a camera's label to open an inline text field. **Ctrl Enter**, **Tab** or clicking outside saves; **Esc** cancels.
+1. **Collect camera prompts** in the toolbar steps through the selected cameras, or all cameras, and asks for a prompt for each.
+2. On the **Cameras** page, select a camera card and edit its **View prompt** field.
+3. In the viewport, click the page icon on a camera's label to open an inline text field. **Ctrl Enter**, **Tab** or clicking outside saves; **Esc** cancels.
+
+![The Cameras page: (1) Collect camera prompts in the toolbar, Use view prompts enabled, and (2) the View prompt field of the selected Rear camera's card](images/cameras/view-prompts-panel.png)
+
+![(3) The Rear camera's label in the viewport with its page icon, and the inline prompt editor open below it](images/cameras/view-prompts-viewport.webp)
 
 **Auto View Prompts** in Add Cameras fills the prompts from each camera's direction.

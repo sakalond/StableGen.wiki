@@ -1,10 +1,17 @@
 The **Texture workflow** setting on the **Texture** page decides how StableGen creates or updates textures. (The legacy panel labels it **Generation Mode**.) Presets set it for you; change it when you want a different workflow.
 
-Every workflow works from the scene cameras: StableGen renders guidance images from each camera, sends them to ComfyUI, and projects the returned images back onto the meshes. How the projections are combined is controlled on the **Blending** page. **Target objects** chooses whether all visible meshes or only selected meshes are textured.
+Every workflow works from the scene cameras: StableGen renders guidance images from each camera, sends them to ComfyUI, and projects the returned images back onto the meshes. How the projections are combined is controlled on the **Blending** page; see [Blending and projection](Blending-and-projection). **Target objects** chooses whether all visible meshes or only selected meshes are textured.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/generation-modes/projection-diagram-dark.svg">
+  <img src="images/generation-modes/projection-diagram-light.svg" alt="Projection in three steps: cameras are placed around the object, a view is generated for each camera from its depth guide, and the views are projected back onto the surface and blended, weighted by visibility and angle">
+</picture>
 
 The settings specific to the current workflow are in the **Mode settings** section of the **Texture** page.
 
 ## SDXL workflows
+
+SDXL and MOSS Image use these workflows.
 
 | Workflow | What it does |
 |---|---|
@@ -52,7 +59,7 @@ UV Inpaint works on baked UV textures. Bake first with your preferred unwrap so 
 
 ## Qwen workflows
 
-With **Qwen Image Edit** or **Qwen Image 2.1**, the workflow menu offers four entries:
+With **Qwen Image Edit**, **Qwen Image 2.1**, **Qwen Image 2.1 Turbo** or **FIBO 2.0 Edit**, the workflow menu offers four entries:
 
 | Workflow | What it does |
 |---|---|
@@ -69,7 +76,8 @@ Qwen workflows are guided by reference images rather than ControlNet and IPAdapt
 | Use External Image as Style | Use an image file as the style reference. **External for Initial Only** applies it to the first view only. |
 | Use previous view as reference | Use the first or most recent generated view as a reference. |
 | Context Render | In sequential generation, how the render of the current texture is supplied: **Disabled**, **Replace Style Image** or **Additional Context**. |
-| Hard view segmentation | Assigns each surface point to its closest camera during generation. Used by the Voronoi presets. |
+| Hard view segmentation | With a high View weight exponent, gives each surface region to the camera with the dominant projection weight during generation. Used by the Voronoi presets. |
+| Protect reliable context | Protects texture that earlier cameras saw reliably and marks the rest for regeneration. **Minimum trusted view quality** sets the threshold. See [Blending and projection](Blending-and-projection#related-settings-on-other-pages). |
 
 In Refine and Local Edit, **Use Previous Refined View** adds the last edited view as a reference and **Use Depth Map** adds the depth map as structural guidance.
 
@@ -79,8 +87,10 @@ Qwen sends instruction prompts to the model in addition to your text. Enable **C
 
 After a generation, select one or more cameras. The generate button changes to **Regenerate selected views**, which regenerates only those views and keeps the others. It requires a previous generation and is available when the workflow is Generate Separately or Generate Sequentially; Qwen **Generate** qualifies because the Qwen presets run it sequentially. Click **All views** in the footer to clear the camera selection.
 
+![With one camera selected, the main button reads Regenerate selected views (1), and All views (2) clears the selection](images/generation-modes/regenerate.png)
+
 ## Reprojecting
 
-**Reproject** rebuilds the projection from the saved camera images using the current blending settings. It does not generate new images, so it is the quickest way to try blending changes. In the StableGen panel, the **Bake** button is disabled until you reproject after changing a setting that affects projection.
+**Reproject** rebuilds the projection from the saved camera images using the current [blending settings](Blending-and-projection). It does not generate new images, so it is the quickest way to try blending changes. In the StableGen panel, the **Bake** button is disabled until you reproject after changing a setting that affects projection.
 
 **Mirror last projection** on the **Tools** page duplicates the last projection camera and its image across the chosen axes (**X** by default), which helps complete symmetric objects.

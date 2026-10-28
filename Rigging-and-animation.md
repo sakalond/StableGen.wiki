@@ -1,5 +1,7 @@
 StableGen can add a skeleton to a character mesh with SkinTokens, running on the ComfyUI server, and retarget FBX or BVH animation onto a rig in Blender.
 
+![A character generated with TRELLIS.2, auto-rigged with SkinTokens: the skeleton in the rest pose, and the same rig playing a retargeted Mixamo walk](images/rigging/rig-and-walk.webp)
+
 ## Where the tools are
 
 | Tool | Location in the StableGen panel |
@@ -9,6 +11,8 @@ StableGen can add a skeleton to a character mesh with SkinTokens, running on the
 
 In the legacy panel, the same controls are in the **Auto-Rigging (SkinTokens)** section, also only for TRELLIS.2.
 
+![The Tools page of the StableGen panel, with (1) Auto-rig selected character in Mesh & rig utilities](images/rigging/tools-page.png)
+
 ## Auto-rigging with SkinTokens
 
 Auto-rigging requires a ComfyUI node named `StableGenSkinTokensAutoRig`. Install it with package 14 of `installer.py` (see [Installation](Installation#2-install-comfyui-dependencies)), which also builds SkinTokens in its own Python environment. StableGen checks for the node when connecting to the server; until it is found, the auto-rig controls are disabled with the message **StableGen SkinTokens node was not detected in ComfyUI**.
@@ -16,7 +20,7 @@ Auto-rigging requires a ComfyUI node named `StableGenSkinTokensAutoRig`. Install
 ### Rigging an existing mesh
 
 1. Select the character's mesh, or the empty or armature that is the root of an imported character. Multiple selected mesh parts are joined into a temporary copy for rigging.
-2. Click **Auto-rig selected character** (**Auto-Rig Selected Character**).
+2. Click **Auto-rig selected character** (1) on the **Tools** page (**Auto-Rig Selected Character** in the legacy panel).
 3. Review the options in the dialog and confirm.
 
 StableGen exports the mesh as a GLB, uploads it to ComfyUI, runs SkinTokens and imports the rigged GLB: an armature and a mesh skinned to it with vertex-group weights. **Preserve Original Source** (on by default) hides the original mesh; when off, the original is deleted after a successful rig.
@@ -43,8 +47,10 @@ The sampling options (**Rig candidate limit (top-k)**, **Rig probability cutoff 
 
 Retargeting bakes motion from an FBX or BVH file onto a humanoid rig, such as one made by auto-rigging. All commands act on the selected armature or rigged mesh.
 
+![The Auto-Rigging (SkinTokens) section of the Mesh page, numbered like the steps below: (1) Analyze Rig, (2) Edit Mapping, Show Mapping and Proxy, (3) the reference pose buttons, (4) Apply Animation](images/rigging/retarget.png)
+
 1. **Analyze Rig.** Infers which bones form the spine, arms, legs, pelvis and head and stores this mapping on the armature.
-2. **Check the mapping.** The eye button next to **Edit Mapping** shows the mapping in the viewport. **Edit Mapping** lets you correct the start and end bones of each chain. **Proxy** shows the collision capsules used to keep limbs out of the body.
+2. **Check the mapping.** **Show Mapping**, the eye button next to **Edit Mapping**, shows the mapping in the viewport. **Edit Mapping** lets you correct the start and end bones of each chain. **Proxy** shows the collision capsules used to keep limbs out of the body.
 3. **Set a reference pose.** The rig's pose should match the pose the animation starts from. Either:
    - pose the rig with **Rest**, **A-Pose** or **T-Pose**, adjust it if needed, and click **Set Ref Pose**; or
    - click **Match Source Ref**, choose the animation file, and let StableGen pose the rig to match the animation's reference frame. Each arm's upper arm, elbow bend, forearm and hand are turned to the source's directions, so the elbows and wrists move like the source's; on a rig without finger bones the hand follows its skinned mesh rather than its bone. **Protect Body Clearance** then moves a forearm or hand that cuts into the body out to the side, only as far as the skinned mesh needs. This stores the reference pose by default.

@@ -4,6 +4,8 @@ A StableGen texture is a projection material that combines the camera images at 
 
 **Bake** in the panel footer (**Bake Textures** in the legacy panel) bakes the projected material of each target object into UV image maps with Cycles. It uses the **Target objects** setting to decide which meshes to bake. In the StableGen panel, the button is disabled while projection settings have changed but not been reprojected.
 
+![The Bake Textures dialog with its default options](images/export/bake-dialog.png)
+
 | Option | Default | Purpose |
 |---|---|---|
 | Texture Resolution | 2048 | Size of each baked map, 128 to 8192. |
@@ -36,6 +38,8 @@ An object without its own UV map is always unwrapped, even with **None**. The ba
 
 **Export** in the panel footer (**Export for Game Engine** in the legacy panel) exports meshes and their rigs. It exports the materials currently on the objects and does not bake, so run **Bake** first.
 
+![The Export for Game Engine dialog: Format, Objects, Apply Transforms and Export Animations](images/export/export-dialog.png)
+
 | Option | Default | Purpose |
 |---|---|---|
 | Format | glTF Binary (.glb) | **glTF Binary (.glb)**, **glTF + Textures (.gltf)** (separate `.gltf`, `.bin` and image files), or **FBX (.fbx)** with embedded textures, for example for Unreal Engine. |
@@ -46,6 +50,8 @@ An object without its own UV map is always unwrapped, even with **None**. The ba
 Selecting an armature also includes the meshes it deforms. Hidden objects and objects in collections whose names contain `not_exported` are excluded. glTF exports include tangents and use Y-up. The file is saved as `baked/<first mesh name>.glb` (or `.gltf` or `.fbx`).
 
 FBX does not record which UV map a texture uses, so engines such as Unreal Engine read every texture through the first UV channel. When a mesh's materials all use one UV map, as after **Bake** (the `BakeUV` map), FBX export writes that map as the first channel. Material slots that no face uses, such as the projection material kept beside the baked one, are left out of the file. The mesh in Blender is unchanged.
+
+![A level in Unreal Engine 5.7 built only from StableGen assets, baked and exported with Export: buildings, props, foliage and five rigged characters, and the imported assets in the Content Browser](images/export/unreal.webp)
 
 ## Orbit GIF and MP4
 
@@ -67,15 +73,19 @@ FBX does not record which UV map a texture uses, so engines such as Unreal Engin
 
 The background is rendered transparent.
 
+<p align="center"><img src="images/export/orbit.gif" width="300" alt="An orbit GIF of the textured courier made with Export orbit GIF / MP4: 4 seconds at 20 fps, 40 % resolution, Cycles, transparent background"></p>
+
 ## 3D printing
 
 Enable **Enable 3D Printing** in the add-on preferences. The tools then appear on the **3D printing** page, opened from the **More** menu. In the legacy panel they are in a separate **StableGen Print** sidebar tab.
 
 The exporters convert the texture into filament colors for multi-material printers.
 
+![The 3D printing page: (1) the filament palette, (2) dithering, (3) Make Solid, (4) the preview commands and (5) the exporters](images/export/print-page.png)
+
 ### Filament palette
 
-Choose a **Print Preset** or build your own palette:
+Choose a **Print Preset** or build your own palette (1):
 
 | Preset | Palette |
 |---|---|
@@ -85,11 +95,13 @@ Choose a **Print Preset** or build your own palette:
 | CMYK + Mixes (Non-Dithered) | The same for CMYK. |
 | Custom | Your own colors. Adding, removing or editing a color switches to Custom. |
 
-With **Dithered (Full Spectrum)** enabled, colors are mixed by alternating filaments across layers. **Layer Height** (default 0.08 mm) and **Model Height** (default 50 mm) define the layer stack. Without dithering, each face is printed in the closest filament, and **Island cleanup passes** and **Saturation cutoff** remove small noisy color islands.
+With **Dithered (Full Spectrum)** (**Full-spectrum dithering**, 2) enabled, colors are mixed by alternating filaments across layers. **Layer Height** (default 0.08 mm) and **Model Height** (default 50 mm) define the layer stack. Without dithering, each face is printed in the closest filament, and **Island cleanup passes** and **Saturation cutoff** remove small noisy color islands.
 
 **Show Advanced Settings** exposes the color solver. **Color mixing model** defaults to **Kubelka-Munk**, a pigment-mixing model; **Linear Additive** and **Linear Subtractive** are alternatives. **Saturation Penalty** prevents desaturated colors from being mixed into saturated regions; high values favor primary colors.
 
 ### Preview
+
+The preview commands are **Colors**, **Slices** and **Clear** on the page (4).
 
 | Command | Effect |
 |---|---|
@@ -97,11 +109,15 @@ With **Dithered (Full Spectrum)** enabled, colors are mixed by alternating filam
 | Preview Slices | Slices and dithers the active mesh and shows the printed layers as a preview object, `SG_SlicedPreview`. Runs in the background. |
 | Clear Preview | Removes the previews and restores material display. |
 
+![The baked texture of the courier, and Preview Palette Colors with the CMYK (Dithered) preset](images/export/print-preview.webp)
+
 ### Make Solid
 
-AI-generated meshes are often open or have internal geometry. **Make Solid** (in the print settings, and as a command on the **Tools** page) keeps the outer shell found by ray casting from **Raycast Angles** directions, deletes internal geometry and fills holes at the bottom. When **Make Solid** is enabled in the print settings, the STL and 3MF exporters run it on a temporary copy; this requires running **Preview Palette Colors** first. **Keep Largest Island** removes disconnected fragments.
+AI-generated meshes are often open or have internal geometry. **Make Solid** (**Solid print preparation**, 3) (in the print settings, and as a command on the **Tools** page) keeps the outer shell found by ray casting from **Raycast Angles** directions, deletes internal geometry and fills holes at the bottom. When **Make Solid** is enabled in the print settings, the STL and 3MF exporters run it on a temporary copy; this requires running **Preview Palette Colors** first. **Keep Largest Island** removes disconnected fragments.
 
 ### Exporters
+
+The exporters are the **STL**, **3MF** and **Textured OBJ** buttons (5).
 
 | Exporter | Output | Notes |
 |---|---|---|

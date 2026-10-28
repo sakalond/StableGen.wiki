@@ -4,6 +4,8 @@ Install the node with package 8 of `installer.py` (see [Installation](Installati
 
 For a walkthrough, see [Quick start](Quick-start#generating-a-mesh-with-trellis2).
 
+![Twelve assets generated with TRELLIS.2 and textured with Qwen Image 2.1: an inventor character, a log house, a windmill, a treasure chest, a market stall, a forge, a well, a hay cart, a pine tree, a lamp post, a rune obelisk and a stack of crates](images/trellis/gallery-assets.webp)
+
 ## Pipeline
 
 A run has up to four phases:
@@ -12,6 +14,8 @@ A run has up to four phases:
 2. **Mesh.** TRELLIS.2 removes the background, builds the shape and, in Native mode, the texture. StableGen downloads the result as a GLB, imports it and scales it to **Import Scale (BU)**.
 3. **Rigging.** Optional; see [Rigging and animation](Rigging-and-animation).
 4. **Texturing.** In a diffusion texture mode, StableGen places cameras around the new mesh and runs the selected texturing workflow.
+
+![Three phases of a prompt-to-asset run: the input image generated from the prompt, the untextured TRELLIS.2 mesh, and the mesh textured with Qwen Image 2.1](images/trellis/phases.webp)
 
 ## Input
 
@@ -24,11 +28,15 @@ A run has up to four phases:
 
 The prompt and checkpoint for the input image are the normal texturing prompt and checkpoint. Enable **Use separate texture prompt** on the **Texture** page to texture with a different prompt.
 
+![Four input images and the meshes TRELLIS.2 builds from them: a cartoon fox, a panda, a sci-fi ammo crate and a brass automaton in a lace cape. Shapes, folds and the cape's open lattice come through; flat painted details stay for the texture](images/trellis/image-to-3d.webp)
+
 ### Preview gallery
 
 With **Generate From** set to **Prompt**, enable **Preview gallery** to choose the input image before the mesh is built. StableGen generates **Image count** candidates (1 to 16, default 4) and shows them in the viewport. Click an image to continue with it, or click **Generate More** for another set. **Cancel** or **Esc** stops the run.
 
 The candidates use seeds derived from the main **Seed** setting. With a seed of 0 they are random; otherwise the same seed gives the same candidates. The chosen image's seed is written back to **Seed**.
+
+![The preview gallery: four candidate input images generated from the prompt, numbered, with their seeds, and Generate More and Cancel below](images/trellis/gallery.webp)
 
 ## Mesh settings
 
@@ -44,6 +52,8 @@ These are in the **Mesh & Post-Processing** section of the **Mesh** page.
 | Structure guidance / steps | 7.5 / 12 | Sparse structure stage. |
 | Shape guidance / steps | 7.5 / 12 | Shape stage. |
 
+![One input image (a brass automaton in a lace cape) built at each Mesh generation resolution, raw output without post-processing, same seed: 512 (4.2M faces) is noisy and loses the cape's lace; 1024 Cascade (14.7M) is smoother; 1536 Cascade (35.2M) gives a crisp face and the cape's open lattice](images/trellis/resolution.webp)
+
 ### Post-processing
 
 | Setting | Default | Purpose |
@@ -53,6 +63,8 @@ These are in the **Mesh & Post-Processing** section of the **Mesh** page.
 | Remesh/Retopo Method | QDC (Server) | **None (Trimesh)**, **QDC (Server)**, or **Quadriflow (Local) [Experimental]**. |
 | Decimation Target | 100000 | Target face count. |
 | Solidify Mesh | Off | Makes the mesh solid. Skipped when auto-rigging. |
+
+![The 1024 Cascade automaton raw (14.7M faces, a dense voxel-stepped surface) and with the default post-processing, server-side decimation to 100k and QDC remesh (97k faces, a clean triangle mesh); the wireframe close-ups show the smoother surface and the fine neck mechanics it gives up](images/trellis/post-processing.webp)
 
 **Run Local Post-Processing** applies the local decimation and remeshing methods to the active mesh after import. Raise **Mesh Generation Timeout** in the preferences if server-side post-processing times out.
 
@@ -72,7 +84,9 @@ These are in the **Mesh & Post-Processing** section of the **Mesh** page.
 |---|---|
 | None | Shape only. No texture is generated. |
 | Native (TRELLIS.2) | TRELLIS.2 generates PBR textures and bakes them to UV maps. Settings: **Texture guidance**, **Texture steps** and **Texture size (px)** (default 4096) in the **Native Textures** section. See the [license note](#third-party-licenses). |
-| SDXL, Qwen Image Edit, Qwen Image 2.1 | The mesh is generated without texture, then textured by projection with the selected architecture, using the current texturing settings (workflow, sampling, blending and so on). FLUX.1 and FLUX.2 Klein are also listed when deprecated architectures are enabled. |
+| SDXL, Qwen Image Edit, Qwen Image 2.1 and the other texturing architectures | The mesh is generated without texture, then textured by projection with the selected architecture, using the current texturing settings (workflow, sampling, blending and so on). The menu tags experimental and deprecated architectures; FLUX.1 and FLUX.2 Klein are listed only when deprecated architectures are enabled. |
+
+![The automaton with Texture mode None (shape only) and Native (TRELLIS.2), both with the default post-processing: the native texture paints the brass body, the red neck cables and the cape's lace](images/trellis/texture-modes.webp)
 
 ### Camera placement for diffusion texturing
 
@@ -80,8 +94,12 @@ The **Camera Placement** section on the **Cameras** page controls the cameras pl
 
 | Setting | Default |
 |---|---|
+| Import Scale (BU) | 2. The generated mesh is scaled so its longest axis is this many Blender units; 0 keeps the original size. |
 | Placement Mode | Normal-Weighted |
 | Camera Count | 8 (2 to 32) |
+| Camera coverage target, Max Cameras (Greedy) | 0.95 and 12, used by Auto (Greedy Coverage) |
+| Fan Angle | 90°, used by Fan from Camera |
+| Clamp Elevation | Off. When on, avoids extreme top-down and bottom-up views. |
 | Auto View Prompts | On |
 | Auto Aspect Ratio | Per Camera |
 | Occlusion Handling | None (Fast) |
@@ -102,7 +120,7 @@ See [Batch processing](Batch-processing-and-the-Scene-Queue#trellis2-folder-batc
 
 ## Third-party licenses
 
-This section applies only to the TRELLIS.2 feature. StableGen's standard texturing pipelines (SDXL, Qwen Image Edit, Qwen Image 2.1 and the deprecated FLUX architectures) do not use any of the libraries listed below and are unaffected by these restrictions.
+This section applies only to the TRELLIS.2 feature. StableGen's standard texturing pipelines (SDXL, Qwen Image Edit, Qwen Image 2.1, the experimental architectures and the deprecated FLUX architectures) do not use any of the libraries listed below and are unaffected by these restrictions.
 
 The TRELLIS.2 feature relies on several third-party components, each with its own license. Be aware of these licenses, particularly the non-commercial restrictions on the NVIDIA libraries used in the TRELLIS.2 native texture pipeline.
 
