@@ -12,6 +12,8 @@ For every surface point and every camera, StableGen computes a weight:
 
 Each point takes the weighted average of the cameras' colors. A point seen by only one camera takes that camera's color; a point seen by none shows the **Fallback Color** (in **Output & materials** on the **Texture** page).
 
+To see how your own cameras blend, turn on **Enable Debug Settings** in the add-on preferences and choose **View colors** on the **Diagnostics** page (**Solid Colors** in the legacy panel). It projects one solid color per camera through the same projection as generation, without generating anything. The figures below use it on a sphere with four cameras.
+
 Blending settings affect generation as well as the finished texture: in **Generate Sequentially** and the Qwen workflows, each new view receives a render of the texture blended so far as context. After generating, **Reproject** (in the footer) rebuilds the projection from the saved images with the current settings, without generating anything. Settings whose tooltip says "Reproject to apply" take effect only after reprojecting.
 
 ## Angle rejection
@@ -21,6 +23,8 @@ Blending settings affect generation as well as the finished texture: in **Genera
 | Discard angle | 90° | A camera contributes nothing to surfaces it sees at a steeper angle than this. Grazing views carry stretched, low-detail texture; lowering the angle to around 65° hides it when cameras surround the object. Too low leaves gaps that show the fallback color. |
 | Resets, Reset angle (°) | off, 90° | Apply a different angle to the finished material after generation. Generation keeps the main angle; the generated images are not changed. |
 
+![Four cameras around a sphere, each projecting one solid color, seen from between the red and the green camera with View weight exponent 3. At a discard angle of 90° the cameras cover everything they see; at 75° and 60° they drop the surfaces they see at a steep angle, and the gaps show the fallback color (light gray here)](images/blending/discard-angle.webp)
+
 ## View preference
 
 | Setting | Default | Effect |
@@ -28,7 +32,9 @@ Blending settings affect generation as well as the finished texture: in **Genera
 | View weight exponent | 3 | How strongly each point prefers its most direct camera. Low values blend overlapping views evenly, which smooths seams but can blur detail or show faint doubles where views disagree. High values let one camera dominate each area: sharper, with visible seams where cameras disagree. Very high values (the Voronoi presets use 1000) split the surface into hard camera regions. |
 | Resets, Reset exponent | off, 15 | Apply a different exponent to the finished material after generation, for example a soft blend while generating and a sharper one afterwards. |
 
-![The back of the dress projected from the same generated views with View weight exponent 1, 3 and 15: at 1 the overlapping views average into doubled, soft gold lines; at 15 one view dominates and the lines are crisp](images/blending/exponent.webp)
+![The same sphere and cameras with View weight exponent 1, 3, 15 and 1000. At 1 the red and green views mix across most of the sphere, and the color jumps where the green camera's view ends. Higher exponents narrow the mix to a band, and at 1000 every point takes the color of its most direct camera](images/blending/exponent.webp)
+
+With generated images, a wide mix averages views that disagree slightly, which shows as soft or doubled detail; a narrow one keeps each view's detail and makes the seam between views sharper.
 
 ## Prioritize earlier views
 
