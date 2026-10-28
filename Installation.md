@@ -124,7 +124,7 @@ python installer.py <ComfyUI> --repair
 
 ## 3. Install the add-on
 
-1. Download the add-on ZIP file from the [Releases page](https://github.com/sakalond/stablegen/releases). Do not extract it.
+1. Download the add-on ZIP for your system from the [Releases page](https://github.com/sakalond/stablegen/releases): `windows-x64`, `linux-x64` or `macos-arm64` (Apple Silicon). Do not extract it. Blender refuses a ZIP built for another platform.
 2. In Blender, open **Edit > Preferences > Get Extensions** (or **Add-ons**).
 3. Open the drop-down menu in the top-right corner and choose **Install from Disk**.
 4. Select the ZIP file. StableGen is enabled after installation; if it is not, enable it in the **Add-ons** list.
