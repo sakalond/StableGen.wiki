@@ -49,7 +49,7 @@ Point one or more cameras at the area to change and describe the change. The new
 |---|---|
 | Edit strength | How much each view may change. |
 | Use Angle-Based Blending | Fades contributions on surfaces seen at a grazing angle, between **Angle ramp low point** and **Angle ramp high point**. |
-| Image-frame fade | Fades contributions toward the edges of each camera image. |
+| Image-frame fade | Fades contributions toward the edges of each camera image. On by default; it applies to every projection, not only Local Edit. |
 | Projection silhouette fade | Fades contributions near the silhouette edges of the projection. |
 | Match Colors to Viewport | Matches each new view's colors to the current texture before blending. Methods: MKL, Histogram, Reinhard, MVGD, HM–MVGD–HM and HM–MKL–HM. |
 
@@ -77,7 +77,7 @@ These workflows are guided by reference images rather than ControlNet and IPAdap
 | Use previous view as reference | Use the first or most recent generated view as a reference. |
 | Context Render | In sequential generation, how the render of the current texture is supplied: **Disabled**, **Replace Style Image** or **Additional Context**. |
 | Hard view segmentation | With a high View weight exponent, gives each surface region to the camera with the dominant projection weight during generation. Used by the Voronoi presets. |
-| Protect reliable context | Protects texture that earlier cameras saw reliably and marks the rest for regeneration. **Minimum trusted view quality** sets the threshold. See [Blending and projection](Blending-and-projection#related-settings-on-other-pages). |
+| Confidence-gated context | Keeps the context that earlier cameras saw reliably and blanks the rest for regeneration. **Minimum trusted view quality** (default 0.5) sets the threshold. **Regularize context boundary**, **Context expansion (px)** and **Fallback cleanup** clean up the context renders, with or without it. See [Blending and projection](Blending-and-projection#related-settings-on-other-pages). |
 
 In Refine and Local Edit, **Use Previous Refined View** adds the last edited view as a reference and **Use Depth Map** adds the depth map as structural guidance.
 

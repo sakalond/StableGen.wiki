@@ -1,6 +1,8 @@
 StableGen generates one image per scene camera and projects it onto the meshes, so the cameras decide which surfaces receive texture and from which direction. Every camera in the scene is used. There is no fixed limit on the number of cameras; more cameras give better coverage but take longer.
 
-The camera commands are in the panel toolbar, which is shown with every architecture, TRELLIS.2 included. The **Cameras** page lists the scene cameras with their generated images, view prompts and generation order. The eye button on a camera card selects that camera and looks through it in the viewport.
+The camera commands are in the panel toolbar, which is shown with every architecture, TRELLIS.2 included. The **Cameras** page lists the scene cameras with their generated images, view prompts, [object prompts](#object-prompts) and generation order. Clicking a camera card selects that camera and opens the card. The eye button on a card selects the camera and looks through it in the viewport.
+
+Click a camera's generated image on its card to see that view over the whole 3D viewport; any click or **Esc** closes it. After **Bake**, when the objects show their baked textures, the cards still show each view, read from the run folder in the output directory. The image frames of the camera overlays in the viewport stay empty in that case.
 
 ## Add Cameras
 
@@ -94,7 +96,7 @@ To set a custom order, drag a camera card by its handle, or click **Sort…** an
 
 ## View prompts
 
-A view prompt is extra text for one camera, such as `front view` or `close-up on face`. When **Use view prompts** is enabled on the **Cameras** page, it is placed before the main prompt for that camera's view.
+A view prompt is extra text for one camera, such as `front view` or `close-up on face`. When **Use view prompts** is enabled in the **View setup** group of the **Cameras** page, it is placed before the main prompt for that camera's view.
 
 There are three ways to edit view prompts:
 
@@ -107,3 +109,22 @@ There are three ways to edit view prompts:
 ![(3) The Rear camera's label in the viewport with its page icon, and the inline prompt editor open below it](images/cameras/view-prompts-viewport.webp)
 
 **Auto View Prompts** in Add Cameras fills the prompts from each camera's direction.
+
+## Object prompts
+
+An object prompt describes one object, such as `a blue wooden bench`, once for every view that sees it. Turn on **Use object prompts** in the **View setup** group of the **Cameras** page. Each view's prompt then includes the prompts of the described objects it sees, largest first.
+
+To describe an object:
+
+1. Click a camera card to open it.
+2. **Objects in view** lists every object the view sees, with its share of the view, for example `Facade 61%`. Described objects come first, each in its own color; the count above the tags says how many are described.
+3. Click an object's tag. StableGen outlines the object in the card's view, and **Object prompt** shows its prompt with the number of views that see it, for example **in 8 of 10 views**. Type the description; every view that sees the object uses it. While a tag is selected, the pencil button at the end of the first row renames its object. Click the tag again to close its prompt.
+4. **Prompt for this view** shows what the view sends: its view prompt, the prompts of the described objects it sees, each underlined in its object's color, and the texture prompt, with a word count.
+
+![An open camera card of a street scene: the view, Objects in view with each object's share (Facade 61%, Car 6%, Lamp 5%, Bench 4% selected, Crates 2%, and five objects without a description), the Object prompt of the Bench, used in 8 of 10 views, and the Prompt for this view with the object prompts underlined in their colors before the texture prompt](images/cameras/object-prompts.png)
+
+A closed card shows its described objects as colored tags under its view prompt. An object counts as seen when it fills at least 0.2 % of the view. StableGen finds the objects by casting rays through each camera's frame, so the lists follow when you move objects or cameras.
+
+The prompt is stored on the object, so it stays with the object when you add, move or remove cameras. In the legacy panel, **Use object prompts** is in **Camera Settings**, with a field for the active mesh's object prompt.
+
+Object prompts are separate from **Ask for Object Specific Prompts** in UV Inpaint, which asks for one prompt per object during that workflow.
