@@ -1,8 +1,8 @@
-This page walks through two common tasks in the StableGen panel: texturing a model you already have, and generating a new textured mesh with TRELLIS.2. It assumes you have completed [Installation](Installation) and that ComfyUI is running.
+This page walks through two common tasks in the StableGen panel: texturing a model you already have, and generating a new textured mesh with TRELLIS.2. It assumes you have completed [Installation](Installation): ComfyUI is set up on the **ComfyUI setup** page, or runs on a server, and the models you need are installed.
 
 ## The StableGen panel
 
-Press **N** in the 3D Viewport and open the **StableGen** tab. The StableGen panel is the default interface. To use the original panel instead, enable **Use Legacy Panel** in the add-on preferences.
+Press **N** in the 3D Viewport and open the **StableGen** tab. The StableGen panel is the default interface. To use the original panel instead, enable **Use Legacy Panel** in the add-on preferences. The first time you open the panel without a ComfyUI, it shows the **ComfyUI setup** page; see [Installation](Installation#2-set-up-comfyui).
 
 <p align="center"><img src="images/quick-start/panel-overview.png" alt="The StableGen panel on the Texture page, with its five areas numbered: header, toolbar, architecture and preset, page tabs and footer"></p>
 
@@ -12,11 +12,11 @@ From top to bottom, the panel contains:
 |---|---|---|
 | 1 | Header | A search button (**Ctrl K**) for finding any setting, and a gear button that opens the add-on preferences. |
 | 2 | Toolbar | **Add cameras** and **Collect camera prompts**, then **Clone**, **Mirror**, **Auto aspect** and **Display**. |
-| 3 | Architecture and Preset | The model family, and a preset menu filtered to that family. Tags mark texturing and asset-generation architectures, experimental and deprecated ones, and what each preset does. Choosing a preset applies it immediately. The buttons beside the menu save, apply or delete presets. |
-| 4 | Page tabs | **Texture**, **Cameras**, **Blending** and **Tools** for texturing. With the TRELLIS.2 architecture, a **Mesh** tab comes first and **Tools** moves to the **More** menu. **More** also opens **Scene queue**, **Diagnostics**, **Mesh & rig**, **3D printing** and **Experiments** when they are available. |
+| 3 | Architecture and Preset | The model family, and a preset menu filtered to that family. Tags mark texturing and asset-generation architectures, experimental and deprecated ones, and what each preset does. Choosing a preset applies it immediately. The buttons beside the menu save, apply or delete presets. When the architecture's models are missing, a line below offers to [install them](Installation#the-install-line-under-architecture). |
+| 4 | Page tabs | **Texture**, **Cameras**, **Blending** and **Tools** for texturing. With the TRELLIS.2 architecture, a **Mesh** tab comes first and **Tools** moves to the **More** menu (**•••**). **More** also opens **Scene queue**, **Diagnostics**, **Mesh & rig**, **3D printing** and **Experiments** when they are available, and **ComfyUI setup**. |
 | 5 | Footer | A status line, the main generate button, and **Reproject**, **Bake** and **Export**. While a job runs, the footer shows progress bars and a stop button. |
 
-The status line shows the number of views and the target objects, or the reason generation is unavailable, such as **ComfyUI offline**. When the server is offline, a refresh button appears next to the generate button.
+The status line shows the number of views and the target objects, or the reason generation is unavailable, such as **ComfyUI offline**. When the server is offline, a refresh button appears next to the generate button. When StableGen runs ComfyUI itself, the status line shows it starting, with **Start** while it is stopped, and **Log** and **Restart** if it stopped unexpectedly.
 
 If the sidebar is narrow, the panel places settings in a single column. Drag the sidebar's left edge to widen it.
 
@@ -50,15 +50,15 @@ Generated files are saved in the output directory. See [Output files](Output-fil
 
 ## Generating a mesh with TRELLIS.2
 
-This requires the TRELLIS.2 package from the installer. On first use, ComfyUI downloads the TRELLIS.2 models (about 15 GB).
+This requires ComfyUI 0.42 or newer and TRELLIS.2 from the **Models** list of the ComfyUI setup page (about 13 GB), plus the models of the texturing architecture you use.
 
 1. **Choose the architecture.** Set **Architecture** to **TRELLIS.2**. The **Mesh** tab appears.
 
-2. **Choose a preset.** Presets tagged **Mesh + texture** generate a mesh and then texture it with the architecture in their second tag, SDXL or Qwen Image Edit. The **Default** preset tagged **Mesh only** produces geometry only. **Default** with the **SDXL** tag is a general starting point; the Qwen Image Edit presets suit stylized objects, legible text and image-to-3D work.
+2. **Choose a preset.** Presets tagged **Mesh + texture** generate a mesh and then texture it with the architecture in their second tag, SDXL or Qwen Image 2.1. The **Mesh only** preset produces geometry only. **Default** with the **SDXL** tag is a general starting point; the Qwen Image 2.1 presets need the Qwen Image 2.1 model, which is for non-commercial use only. See [Architectures and presets](Architectures-and-presets#trellis2-pipeline-8).
 
 3. **Provide the input.** On the **Mesh** page, under **Mesh input**, set **Generate mesh from**:
+   - **Prompt** (the default): describe the object. StableGen first generates an image from the prompt, then builds the mesh from that image. **Preview gallery**, on by default, generates several candidate images so you can pick one before the mesh is built.
    - **Image**: choose an image in **Input Image**. The mesh follows that image.
-   - **Prompt**: describe the object. StableGen first generates an image from the prompt, then builds the mesh from that image. Enable **Preview gallery** to generate several candidate images and pick one before the mesh is built.
 
    ![The Mesh page with the steps numbered: 1 architecture, 2 preset, 3 Generate mesh from, the prompt and the preview gallery, 6 Generate asset](images/trellis/mesh-page.png)
 
@@ -76,4 +76,4 @@ This requires the TRELLIS.2 package from the installer. On first use, ComfyUI do
 
 To use the result in a game engine, click **Bake**. Meshes from TRELLIS.2 usually need new UVs: keep **Unwrap Method** at **Smart UV Project**, or use **Cube Project** for very dense meshes. Then click **Export**. See [Export](Export).
 
-See [TRELLIS.2 mesh generation](TRELLIS.2-mesh-generation) for all settings, batch generation from a folder of images, and the third-party license terms.
+See [TRELLIS.2 mesh generation](TRELLIS.2-mesh-generation) for all settings, mesh post-processing and LATO.2 low-poly remeshing, batch generation from a folder of images, and the third-party license terms.
