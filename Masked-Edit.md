@@ -29,7 +29,10 @@ Mode and Texture Paint Mode so they can be used while painting the selection.
    overall bar covering the camera visibility scan and sequential view edits.
 4. Inspect the result and choose **Apply** or **Discard**. Apply retains the
    projection layers; normal StableGen baking can flatten them afterwards.
-   Discard restores the original mesh and material datablocks.
+   Discard restores the original mesh and material datablocks. Applied layers
+   survive **Reproject** and **Regenerate selected views**: they are laid again,
+   oldest first, over the rebuilt projection, from the camera pose each edit was
+   made with. Edited PBR maps are not laid again.
 
    ![The edited courier with its new tech jacket, and the footer's Apply and Discard buttons (4)](images/masked-edit/apply-discard.webp)
 
@@ -78,6 +81,12 @@ replacement edits while weakening material changes or small additive details.
 Masked Edit suppresses external style and previous-view reference slots for this
 request without changing the user's saved options. It does not use Qwen
 sampler-level masking.
+
+**Use Reference Image** sends an image whose design the edit follows inside the
+selection, such as a logo, a pattern or a print, fitted to the surface. Choose the
+file in **Image**. StableGen scales it to about 1 MP, places it in the next free
+image slot after the selection guide and the depth map, and names it in the prompt.
+Qwen Image Edit takes three images, so there the reference replaces the depth map.
 
 SDXL receives the current render and an expanded inpainting mask. **Edit strength**
 controls denoising. This path uses standard masked VAE inpainting, independently
