@@ -113,7 +113,22 @@ The preview commands are **Colors**, **Slices** and **Clear** on the page (4).
 
 ### Make Solid
 
-AI-generated meshes are often open or have internal geometry. **Make Solid** (**Solid print preparation**, 3) (in the print settings, and as a command on the **Tools** page) keeps the outer shell found by ray casting from **Raycast Angles** directions, deletes internal geometry and fills holes at the bottom. When **Make Solid** is enabled in the print settings, the STL and 3MF exporters run it on a temporary copy; this requires running **Preview Palette Colors** first. **Keep Largest Island** removes disconnected fragments.
+AI-generated meshes are often open or carry hidden geometry inside. TRELLIS.2 meshes are double-walled: a large share of their faces sit inside the object, where no one sees them. **Make solid** on the **Tools** page (**Mesh & rig utilities**) removes that interior from the active mesh and closes the openings it leaves.
+
+It fills the empty space around the object from outside, on a voxel grid (a flood fill). It keeps every face that this outside space reaches and that can be seen from enough directions, and removes the rest: inner shells, sealed cavities and walls hidden inside the object. With **Close Bottom Openings** (on by default), the underside is treated as closed, so a hollow mesh that is open at the bottom becomes solid with a capped bottom.
+
+![A TRELLIS.2 mesh cut in half to show the inside: before Make Solid, 941,228 faces, 75 % of them hidden inside (red); after, 238,196 faces, solid, with the bottom closed](images/export/make-solid.webp)
+
+| Option | Default | Purpose |
+|---|---|---|
+| Fill Gaps | On | Close the boundary loops left after the hidden geometry is removed. |
+| Keep Largest Island | Off | Discard smaller disconnected parts first. Leave it off for characters with detached parts. |
+| Interior Test | Flood Fill | **Flood Fill**, or **Raycast (Legacy)**, the earlier test, which keeps the faces hit by rays from **Raycast Directions** directions around the object. |
+| Close Bottom Openings | On | Flood Fill only. Treat the underside as closed. |
+
+The command keeps the mesh's rig, skin weights, UV and projection data and live StableGen materials; it refuses a mesh with shape keys. It no longer fails on branching boundaries and does not require a print-safe result. TRELLIS.2 can run the same step after generation, or on any mesh, as **Solidify Mesh**; see [TRELLIS.2 post-processing](TRELLIS.2-mesh-generation#post-processing).
+
+In the print settings, **Make Solid** (**Solid print preparation**, 3) runs on a temporary copy when you export, and the exporters still check that the result is closed and safe to print. For STL and 3MF, run **Preview Palette Colors** first. The STL and Textured OBJ exporters use the flood fill; the 3MF exporter finds the outer shell by ray casting from **Raycast Angles** directions. **Keep Largest Island** removes disconnected fragments.
 
 ### Exporters
 
