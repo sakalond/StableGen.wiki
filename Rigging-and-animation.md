@@ -15,7 +15,7 @@ In the legacy panel, the same controls are in the **Auto-Rigging (SkinTokens)** 
 
 ## Auto-rigging with SkinTokens
 
-Auto-rigging requires a ComfyUI node named `StableGenSkinTokensAutoRig`. Install it with package 14 of `installer.py` (see [Installation](Installation#2-install-comfyui-dependencies)), which also builds SkinTokens in its own Python environment. StableGen checks for the node when connecting to the server; until it is found, the auto-rig controls are disabled with the message **StableGen SkinTokens node was not detected in ComfyUI**.
+Auto-rigging requires a ComfyUI node named `StableGenSkinTokensAutoRig`. Install it as **SkinTokens** from the ComfyUI setup page's **Models** list, or with package 14 of `installer.py` (see [Installation](Installation#3-install-models)); either builds SkinTokens in its own Python environment. StableGen checks for the node when connecting to the server; until it is found, the auto-rig controls are disabled with the message **StableGen SkinTokens node was not detected in ComfyUI**.
 
 ### Rigging an existing mesh
 
@@ -27,7 +27,7 @@ StableGen exports the mesh as a GLB, uploads it to ComfyUI, runs SkinTokens and 
 
 ### Rigging during TRELLIS.2 generation
 
-Enable **Auto-Rig** in the **Rigging & Animation** section. The rigging step runs on the server in the same job, after mesh generation and before texturing. Local decimation, local remeshing and **Solidify Mesh** are skipped when auto-rigging is enabled, and local collapse decimation is performed on the server instead.
+Enable **Auto-Rig** in the **Rigging & Animation** section. The rigging step runs on the server as a second job, after mesh generation and before texturing. Local decimation, local remeshing and **Solidify Mesh** are skipped when auto-rigging is enabled, and local collapse decimation is performed on the server instead.
 
 ### Rig options
 

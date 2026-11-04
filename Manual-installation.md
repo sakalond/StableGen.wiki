@@ -1,4 +1,4 @@
-If you prefer to set up dependencies manually or need to install specific components not covered by the script, follow these instructions.
+If you prefer to set up dependencies manually or need to install specific components not covered by the [ComfyUI setup page or `installer.py`](Installation), follow these instructions.
 **Estimated time for manual setup:** 15-30 minutes (excluding model download times, which can be significant).
 
 **Prerequisites for manual installation:**
@@ -186,43 +186,23 @@ For users with NVIDIA GPUs on Linux or Windows (WSL2 recommended for best perfor
 
 **7. (Optional) TRELLIS.2 - Image/Text to 3D Setup**
 
-Generate 3D meshes from a single image or text prompt. Models auto-download on first use (~2 GB each for shape and texture stages).
+Generate 3D meshes from a single image or text prompt. TRELLIS.2 runs on ComfyUI's own TRELLIS.2 nodes, so it needs **ComfyUI 0.42 or newer** and no TRELLIS.2 custom node. StableGen expects these file names.
 
-> **Note:** The TRELLIS.2 native textured output pipeline uses NVIDIA non-commercial libraries (nvdiffrast). Shape-only and SDXL/Qwen texture generation does not have this restriction.
+> [!NOTE]
+> Earlier versions of StableGen used the `ComfyUI-TRELLIS2` custom node and its separate Python environments. They are no longer used; you can delete `ComfyUI-TRELLIS2` (and `ComfyUI-Geometrypack`, if an older version left it) from your `custom_nodes/` directory.
 
-> [!IMPORTANT]
-> **Upgrade Action Required:** If you are upgrading from a previous version of StableGen, you **must manually delete** the old `ComfyUI-TRELLIS2` and `ComfyUI-Geometrypack` directories from your ComfyUI `custom_nodes/` directory first before cloning the new repository.
-
-* **a) Install the ComfyUI-TRELLIS2 Custom Node**
-    1.  Navigate to your ComfyUI custom nodes directory:
-        ```bash
-        cd <YourComfyUIDirectory>/custom_nodes/
-        ```
-    2.  Clone the repository at the tested commit:
-        ```bash
-        git clone https://github.com/PozzettiAndrea/ComfyUI-TRELLIS2.git
-        cd ComfyUI-TRELLIS2
-        git checkout 9b878516f2dc2fd873f4f6cceadba403dd12d83e
-        ```
-    3.  Install its dependencies (from inside the cloned folder):
-        ```bash
-        pip install -r requirements.txt
-        ```
-    4.  Install the comfy-env version StableGen was tested with (it replaces the one `requirements.txt` asks for):
-        ```bash
-        pip install --force-reinstall --no-deps comfy-env==0.4.1
-        ```
-    5.  **Restart ComfyUI.**
-    * **License:** MIT (node code)
-    * **Size:** ~0.1 GB (models auto-download on first use)
-
-* **b) Important: Apply Patches (Recommended)**
-
-    `installer.py` applies compatibility patches to ComfyUI-TRELLIS2 and comfy-env. If you install manually, it is **strongly recommended** to run the installer's package 8 for this step afterwards (it keeps your clone). The patches include:
-    * A `Path.is_junction` fallback for Python 3.10 and 3.11.
-    * comfy-env fixes: Linux wheel platform tags, a PyTorch version fallback for CUDA wheels, keeping user site-packages out of the isolated worker, and wheel metadata names that break rebuilds.
-    * Keeping the isolated environment's packages in step with ComfyUI core's pinned versions, checked again on every ComfyUI start. After updating ComfyUI, `python installer.py <ComfyUI> --repair` re-applies everything.
-    * Running BiRefNet background removal in fp32 to avoid a dtype mismatch.
+* **a) Model files** from Comfy-Org's repositories, keeping their folder names under `<YourComfyUIDirectory>/models/`:
+    * From [Comfy-Org/TRELLIS.2](https://huggingface.co/Comfy-Org/TRELLIS.2):
+        * `diffusion_models/trellis_2_bf16.safetensors` (~9.6 GB)
+        * `vae/trellis_2_shape_vae_bf16.safetensors` (~1.0 GB)
+        * `vae/trellis_2_texture_vae_bf16.safetensors` (~0.9 GB)
+        * `clip_vision/dino_v3_vit_l.safetensors` (~1.1 GB), the DINOv3 image encoder
+    * From [Comfy-Org/BiRefNet](https://huggingface.co/Comfy-Org/BiRefNet):
+        * `background_removal/birefnet.safetensors` (~0.4 GB)
+* **b) StableGen's voxel budget node.** ComfyUI's native cascade upsampling has no voxel budget yet, so StableGen adds a small node, `custom_nodes/ComfyUI-StableGen-TRELLIS2`, that limits it the way the original TRELLIS.2 pipeline does (**Sparse voxel budget** in StableGen). `installer.py` writes it as part of package 8; with the model files already in place, it only adds the node. Without it, the cascade resolutions run without a budget and **Sparse voxel budget** has no effect.
+* **c) Restart ComfyUI.**
+* **License:** TRELLIS.2 and BiRefNet MIT; DINOv3 under Meta's [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/); the voxel budget node GPL-3.0. See [TRELLIS.2 third-party licenses](TRELLIS.2-mesh-generation#third-party-licenses).
+* **Total download size:** ~13.1 GB
 
 **8. (Optional) PBR Decomposition - Marigold IID Setup**
 
@@ -348,3 +328,23 @@ Bria FIBO 2.0 Edit uses ComfyUI core nodes and needs a ComfyUI build with native
 * All three are in the [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0) repository, in the folders of the same names.
 * **License:** [CC BY-NC 4.0](https://huggingface.co/briaai/Fibo-2.0-edit-turbo), non-commercial use only; commercial use needs an agreement with Bria.
 * **Total download size:** ~13.0 GB
+
+**16. (Optional) LATO.2 Low-Poly Remesh Setup**
+
+[LATO.2](https://github.com/LoHhhha/LATO.2) rebuilds a dense mesh with generated low-poly topology, used by StableGen's [LATO.2 low-poly remesh](TRELLIS.2-mesh-generation#lato2-low-poly-remesh). It runs through the [ComfyUI-LATO2](https://github.com/sakalond/ComfyUI-LATO2) custom node in a Python environment of its own, and needs an NVIDIA GPU with CUDA.
+
+* **a) Install the custom node** at the tested commit:
+    ```bash
+    cd <YourComfyUIDirectory>/custom_nodes/
+    git clone https://github.com/sakalond/ComfyUI-LATO2.git
+    cd ComfyUI-LATO2
+    git checkout b9056ca27e6dbdfe546de4700f98afe8c1e7bcf5
+    ```
+* **b) Set up LATO.2** from inside the cloned folder, with Python 3.10 or newer (ComfyUI's Python works):
+    ```bash
+    python install_lato2.py
+    ```
+    It builds LATO.2's environment (`envs/lato2`: Python 3.12 with PyTorch 2.8 for CUDA 12.8) with [uv](https://docs.astral.sh/uv/), which it installs with pip if it is missing, and downloads LATO.2's weights (~3.4 GB) and DINOv2 (~1.1 GB) into `<YourComfyUIDirectory>/models/lato2`. Apart from uv, the Python that runs the script is not changed.
+* **c) Restart ComfyUI.** The node pack's **LATO.2 Setup Check** node (category `3d/LATO.2`) reports whether the setup is complete.
+* **License:** GPL-3.0 (node); LATO.2 code and weights MIT; DINOv2 Apache 2.0
+* **Size:** ~12 GB including the environment

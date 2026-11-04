@@ -1,6 +1,6 @@
 ## Architectures
 
-The **Architecture** menu selects the model family. Each architecture needs its own models on the ComfyUI server; see [Installation](Installation#2-install-comfyui-dependencies).
+The **Architecture** menu selects the model family. Each architecture needs its own models on the ComfyUI server; install them from the ComfyUI setup page or with `installer.py` (see [Installation](Installation#3-install-models)).
 
 Tags in the menu, and beside the selected architecture, show what each one does. **Texturing** architectures texture the meshes already in the scene; **Asset generation** (TRELLIS.2) creates the mesh itself. **Experimental** and **Deprecated** mark architectures that are still new or no longer supported.
 
@@ -9,7 +9,7 @@ Tags in the menu, and beside the selected architecture, show what each one does.
 | SDXL | `models/checkpoints` | ControlNet (Depth, Canny, Normal) and IPAdapter | Supports every [generation mode](Generation-modes). |
 | MOSS Image | `models/diffusion_models`, filtered to MOSS-Image files | Depth through the MOSS color/depth control adapter | Experimental. Runs the text-to-image workflows (Sequentially, Local Edit, UV Inpaint and the others) without ControlNet, IPAdapter or LoRA units. Apache-2.0. |
 | Qwen Image Edit | `models/diffusion_models` and GGUF models | Reference images: a guidance map, previous or initial views, or an external style image | Uses the image-editing workflows: Generate, Refine, Local Edit and Masked Edit. |
-| Qwen Image 2.1 | `models/diffusion_models`, filtered to Qwen Image 2.1 files | As Qwen Image Edit | The presets prompt for RGBA views; transparent pixels are excluded from projection. Non-commercial use only ([Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE)). |
+| Qwen Image 2.1 | `models/diffusion_models`, filtered to Qwen Image 2.1 files | As Qwen Image Edit | **Native RGBA output** asks for views with transparency, and transparent pixels are excluded from projection; it is off by default, also in the presets. Non-commercial use only ([Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE)). |
 | Qwen Image 2.1 Turbo | `models/diffusion_models`, filtered to Qwen Image 2.1 Turbo files | As Qwen Image Edit | Experimental. The few-step Turbo model with the Qwen Image 2.1 workflows, text encoder and VAE; its presets sample 8 steps at CFG 1. Same license as Qwen Image 2.1. |
 | FIBO 2.0 Edit | `models/diffusion_models`, filtered to FIBO files | As Qwen Image Edit | Experimental. Bria FIBO 2.0 Edit Turbo with the image-editing workflows; its presets sample 4 steps at CFG 1 and generate at 1 MP, since above about 1 MP FIBO redraws the subject smaller and the views no longer line up with the mesh. Non-commercial use only (CC BY-NC 4.0). |
 | TRELLIS.2 | — | — | Asset generation: builds a mesh from an image or prompt, then optionally textures it with one of the other architectures. See [TRELLIS.2](TRELLIS.2-mesh-generation). |
@@ -24,7 +24,7 @@ The same mesh, ten cameras, prompt and seed with each texturing architecture, us
 
 **MOSS Image**, **Qwen Image 2.1 Turbo** and **FIBO 2.0 Edit** are new; their results and settings may still change. They are shown by default. Disable **Enable Experimental Architectures** in the add-on preferences to hide them and their presets. A file saved with an experimental architecture keeps that selection while the option is off, but you must enable it again to apply its presets.
 
-Install their models with packages 15 (Qwen Image 2.1 Turbo), 16 (MOSS Image) and 17 (FIBO 2.0 Edit) of `installer.py`; see [Installation](Installation#2-install-comfyui-dependencies), or [Manual installation](Manual-installation) (sections 13 to 15) to place the files by hand. All three use ComfyUI core nodes: MOSS Image needs ComfyUI 0.42.3 or newer, and FIBO 2.0 Edit a ComfyUI build with native FIBO 2.0 support, which is on the master branch since October 2026.
+Install their models from the **More** entries of the ComfyUI setup page's **Models** list, or with packages 15 (Qwen Image 2.1 Turbo), 16 (MOSS Image) and 17 (FIBO 2.0 Edit) of `installer.py`; see [Installation](Installation#3-install-models), or [Manual installation](Manual-installation) (sections 13 to 15) to place the files by hand. All three use ComfyUI core nodes: MOSS Image needs ComfyUI 0.42.3 or newer, and FIBO 2.0 Edit a ComfyUI build with native FIBO 2.0 support, which is on the master branch since October 2026.
 
 ### Deprecated architectures
 
@@ -113,11 +113,13 @@ The same six strategies as Qwen Image 2.1 (**Precise**, **Precise+**, **Safe**, 
 | Default (Default (Mesh + Texture)) | Mesh + texture, SDXL | General objects. |
 | Characters (Characters (Mesh + Texture)) | Mesh + texture, SDXL | Characters; does not texture downward-facing surfaces. |
 | Architecture (Architecture (Mesh + Texture)) | Mesh + texture, SDXL | Buildings and objects with flat walls and sharp angles. |
-| Precise (Qwen Precise (Mesh + Texture)) | Mesh + texture, Qwen Image Edit | Detailed results when cameras overlap well. |
-| Safe (Qwen Safe (Mesh + Texture)) | Mesh + texture, Qwen Image Edit | Uses the TRELLIS.2 input image as a style reference. |
-| Alt (Qwen Alt (Mesh + Texture)) | Mesh + texture, Qwen Image Edit | General-purpose Qwen pipeline with additional context renders. |
-| Voronoi (Qwen Voronoi (Mesh + Texture)) | Mesh + texture, Qwen Image Edit | Hard camera segmentation during generation, then soft blending. |
-| Default (Trellis.2 (Mesh Only)) | Mesh only | Geometry only. |
+| Precise (Qwen 2.1 Precise (Mesh + Texture)) | Mesh + texture, Qwen Image 2.1 | Detailed results when cameras overlap well. |
+| Safe (Qwen 2.1 Safe (Mesh + Texture)) | Mesh + texture, Qwen Image 2.1 | Uses the TRELLIS.2 input image as a style reference. |
+| Alt (Qwen 2.1 Alt (Mesh + Texture)) | Mesh + texture, Qwen Image 2.1 | General-purpose Qwen pipeline with additional context renders. |
+| Voronoi (Qwen 2.1 Voronoi (Mesh + Texture)) | Mesh + texture, Qwen Image 2.1 | Hard camera segmentation during generation, then soft blending. |
+| Mesh only (Trellis.2 (Mesh Only)) | Mesh only | Geometry only. |
+
+The four Qwen presets texture with Qwen Image 2.1, sampling 20 steps at CFG 1 without a Lightning LoRA, so they need its model and are for non-commercial use only. For new scenes, **Generate From** is set to **Prompt**, with the preview gallery on.
 
 ## Saving your own presets
 
